@@ -1,0 +1,131 @@
+# 基本概念
+[State - 元件內部可以使用的變數](https://facebook.github.io/react-native/docs/state)  
+[Props - component property 可以在元件內部被拿來使用](https://facebook.github.io/react-native/docs/props)  
+[Style - 像 css](https://facebook.github.io/react-native/docs/style)   
+[StyleSheet - 統一管理 css](https://facebook.github.io/react-native/docs/stylesheet)  
+```
+1. 分離 UI
+2. 樣式命名管理
+3. 重用
+4. 使用樣式表的 ID 來引用樣式 而不是每次產生新的 object 
+```
+
+[Layout Props](https://facebook.github.io/react-native/docs/layout-props)  
+[FlexBox](https://facebook.github.io/react-native/docs/flexbox)
+
+#  components
+## react native
+1. [Text 文字](https://facebook.github.io/react-native/docs/text)  
+[字形](https://github.com/react-native-training/react-native-fonts)
+
+2. [FlatList 列表](https://facebook.github.io/react-native/docs/flatlist)
+
+[當看到的item發生改變 - props - onViewableItemsChanged](https://stackoverflow.com/questions/45868284/how-to-get-currently-visible-index-in-rn-flat-list)  
+[ReactNative之FlatList之onViewableItemsChanged深度挖掘与研究](https://juejin.im/entry/5b72edc16fb9a0096f29a652)
+
+
+
+3. [ScrollView 可滑動 view](https://facebook.github.io/react-native/docs/using-a-scrollview)
+4. [TouchableOpacity 可以按的](https://facebook.github.io/react-native/docs/touchableopacity)
+
+[react native element -  ui components](https://react-native-training.github.io/react-native-elements/docs/0.19.1/getting_started.html)  
+[React Navigation - route](https://reactnavigation.org/docs/en/getting-started.html)
+
+# 專案架構目錄
+1. android - android 原生專案程式碼 
+1. ios - ios 原生專案程式碼
+1. index.js - 專案的進入點
+1. package.ks - 預先載入依賴性
+
+# 開發功能選單
+## 模擬器除錯
+```
+iOS -  cmd + d 
+android - cmd + m 
+```
+
+## 功能
+1. Live Reload -> 有更改自動Reload
+1. Hot Reloading -> App不重新載入，直接更新View
+1. Start Systrace => 效能分析工具
+1. Toggle Inspector => 選擇畫面元件，顯示出該元件的style
+1. Show Perf Monitor => 顯示UI效能
+
+
+
+
+# Directory Structure
+1. actions - 動作 - api, dispatch
+1. componenets - 元件
+1. images - 圖檔
+1. reducers - redux 用
+1. screens - 載入 component 整合成 一個畫面
+1. router.js - stack + 畫面一層一層疊上去 + 有順序
+
+# 工具 
+1. [reactron](https://github.com/infinitered/reactotron) - 辨識你的 react JS 和 react-native 專案
+
+# 其它
+[react-native 線上試玩 ](https://snack.expo.io/)  
+[react native 中文文件](https://reactnative.cn/)
+
+# 開發 OS
+mac os => ios + android
+windows => android
+
+# 提醒
+1. 過舊的系統不支援  
+	1. android >= 4.1(api 16)
+    1. ios >= 8.0
+1. 不會原生開發的話, 就必須依賴官方或第三方套件支援
+1. android 上目前樣式效果支援程度還差一些
+
+# 問題
+## com.android.ddmlib.InstallException: INSTALL_FAILED_DEXOPT
+> 移除 app 重新安裝
+
+```
+adb uninstall 'app_name' 
+
+// app_name 在 android -> app -> build.gradle
+```
+
+## [跑特定版本的 ios simulator && 列出所有 ios simulator](https://stackoverflow.com/questions/37328942/react-native-change-default-ios-simulator-device) 
+```
+//跑特定版本的 ios simulator 
+react-native run-ios --simulator="iPhone 5s"
+react-native run-ios --simulator="iPhone 6"
+react-native run-ios --simulator="iPhone 6 Plus"
+
+//列出所有 ios simulator
+xcrun simctl list devices
+```
+
+## android studio 上的模擬器出現 googl play store
+```
+Your Virtual Devices 在 play store 的部分必須要有 '圖案'
+
+//新建立
+1. create virtual device 
+2. 選擇 play store 有圖案的 (ex: Nexus 5X)
+3. 選擇 system image -> target 欄位有 google play 字樣的image 
+(ex: recommended ore/26/x86/android 8.0(google play) )
+
+```
+
+## [ios 手機搖晃](https://stackoverflow.com/questions/42935947/react-native-shaking-gesture-not-working)
+
+```
+xcode 路徑
+Product -> Libraries -> React.xodeproj -> React -> Base -> RCTDefines.h
+Adding RCT_DEV=0 to the preprocessor macros did fix the shaking gesture.
+```
+
+## React native 特定平台客製化 - 特定平台檔案命名
+```
+component.ios.js
+component.android.js
+
+//使用方式 - 不指定副檔名 - 這樣會去自動載入該平台(ios/android)檔案
+import component from './component'
+```
