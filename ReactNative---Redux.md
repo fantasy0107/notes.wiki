@@ -1,0 +1,189 @@
+> state container 
+
+[react-redux/docs](https://github.com/reduxjs/react-redux/blob/master/docs/GettingStarted.md)
+
+
+#  main pieces
+## <Provider /> - 讓 app 之後的部分可以取得 redux store
+## connect() - 封裝對於 store 的 process  
+* 取得 data from redux store
+* dispatch action to store 從任何的 connected component
+
+* 有兩個基本的 arguments
+1. mapStateToProps - 當 store state 改變時呼叫它  
+1. mapDispatchToProps - 可以是 function 或 object   
+    1. object -  action creators, 每個 action creator 將會變成 prop function 會自動 dispatch action
+
+```
+const mapStateToProps = (state, ownProps) => ({
+  // ... computed data from state and optionally ownProps
+});
+
+const mapDispatchToProps = {
+  // ... normally is an object full of action creators
+};
+
+// `connect` returns a new function that accepts the component to wrap:
+const connectToStore = connect(
+  mapStateToProps,
+  mapDispatchToProps
+);
+// and that function returns the connected, wrapper component:
+const ConnectedComponent = connectToStore(Component);
+
+// We normally do both in one step, like this:
+connect(
+  mapStateToProps,
+  mapDispatchToProps
+)(Component);
+```
+
+
+Allows state to be updated via dispatch(action);
+
+# actions
+> payloads  
+> 送出資料從你的應用程式到你儲存的地方(store)
+> 它是唯一的資料來源對於儲存的地方(store)
+
+
+# reducers
+> update the state according to those actions 
+
+# [store](https://redux.js.org/basics/store)
+1. 只會有一個 store 在 redux app
+1. 儲存 state
+1. 允許取得 state - getState()
+1. 允許更新 state - dispatch(action);
+
+
+
+## mapStateToProps - 從 Redux 拿東西
+
+```
+const mapStateToProps = state => ({
+	user : state.user,
+    ....
+})
+
+export default connect(
+	mapStateToProps,
+    {
+    	action method
+    }(componentName)
+);
+```
+
+
+
+
+# [axios](https://github.com/axios/axios) create
+
+- headers - 設定 headers 
+```
+const axiosInstance = axios.create({
+	headers: { 'Content-Type': 'application/json' }
+});
+```
+
+- baseURL - API 來源網址
+
+```
+const axiosInstance = axios.create({
+	baseURL: 'api.tw/api/v1',
+});
+```
+
+
+- transformResponse - 改變 api 回傳回來的格式或做一些處理
+
+```
+
+axios.defaults.transformResponse.concat((data, headers) => {
+	// data 和 header 相關處理
+   
+    return data;
+}
+```
+
+## 其它   
+- [axios request Config](https://github.com/axios/axios#request-config)  - axios create 可以設定的相關參數
+
+- [axios response schema] - api 回傳資料回來後的格式
+(https://github.com/axios/axios#response-schema)
+
+- [Config Defaults](https://github.com/axios/axios#config-defaults) - 設定 default 的 request config (傳每個 request 預設都會用這個設定 在請求每個 api 的時候)
+
+```
+axios.defaults.baseURL = 'https://api.example.com';
+axios.defaults.headers.common['Authorization'] = AUTH_TOKEN;
+```
+
+- action 裡面
+
+```
+export const login = () => async (dispatch, getState, api) => {
+	// api 就是一個 axios instance
+    // getState() 是 redux Store
+    api.defaults.headers.common['Authorization'] = Authorization;
+};
+```
+
+-  [redux thunk](https://github.com/reduxjs/redux-thunk) - withExtraArgument
+
+> 附加而外的參數  
+
+```
+const store = createStore(
+  reducer,
+  applyMiddleware(thunk.withExtraArgument(api))
+)
+
+// 稍後 api 就會被額外的帶過去 (單一)
+function fetchUser(id) {
+  return (dispatch, getState, api) => {
+    // you can use api here
+  }
+}
+
+// 多個參數
+const store = createStore(
+  reducer,
+  applyMiddleware(thunk.withExtraArgument({ api, whatever }))
+)
+
+// later
+function fetchUser(id) {
+  return (dispatch, getState, { api, whatever }) => {
+    // you can use api and something else here
+  }
+}
+```
+- 使用 redux thunk - applyMiddleware()
+
+```
+import { createStore, applyMiddleware } from 'redux';
+import thunk from 'redux-thunk';
+import rootReducer from './reducers/index';
+
+// Note: this API requires redux@>=3.1.0
+const store = createStore(
+  rootReducer,
+  applyMiddleware(thunk)
+);
+```
+
+- redux persistCombineReducers 指定 reducer
+
+```
+const reducer = persistCombineReducers({
+		key: 'aaa',
+		storage: AsyncStorage,
+}, reducers);
+
+// 和 redux 綁定
+const store = createStore(reducer, applyMiddleware(...middlewares));
+```
+
+- 新舊值造成的渲染問題
+//當 redux 在 reducer 中處理的時候回傳的結果會跟 redux store 中的相對應的 state 比較看有無不同, 有不同才會重新渲染畫面
