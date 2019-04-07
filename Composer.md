@@ -1,0 +1,17 @@
+# 參考
+[composer 正體中文](https://getcomposer.ycnets.com/doc/03-cli.md#dump-autoload-dumpautoload-)
+
+
+```
+composer config --list --global
+```
+
+# command
+```
+composer dump-autoloadd - 更新 autoloader
+composer require vendor/pacakge:version - 安裝套件
+composer clearcache - 清 cache
+```
+
+# 問題
+[和同事工作流程 composer 相關](https://stackoverflow.com/questions/17340636/composer-workflow-how-to-update-composer-lock-when-i-changed-a-dependence)
