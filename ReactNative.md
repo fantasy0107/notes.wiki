@@ -20,8 +20,27 @@
 
 2. [FlatList 列表](https://facebook.github.io/react-native/docs/flatlist)
 
+> 在 flatList 外用scrollView 包會一直觸發 onEnd
+
 [當看到的item發生改變 - props - onViewableItemsChanged](https://stackoverflow.com/questions/45868284/how-to-get-currently-visible-index-in-rn-flat-list)  
 [ReactNative之FlatList之onViewableItemsChanged深度挖掘与研究](https://juejin.im/entry/5b72edc16fb9a0096f29a652)
+
+[FlatList ScrollView Error on any State Change - Invariant Violation: Changing onViewableItemsChanged on the fly is not supported ](https://github.com/facebook/react-native/issues/17408)
+```
+constructor(props) {
+    this.handleViewableItemsChanged =         this.handleViewableItemsChanged.bind(this)
+        this.viewabilityConfig = {viewAreaCoveragePercentThreshold: 50}
+}
+
+handleViewableItemsChanged(info) {
+        console.log(info)
+    }
+    
+<FlatList
+onViewableItemsChanged={this.handleViewableItemsChanged}
+                    viewabilityConfig={this.viewabilityConfig}
+/>
+```
 
 
 
