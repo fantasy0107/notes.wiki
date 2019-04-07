@@ -1,0 +1,114 @@
+# 使用例外事件回傳
+
+## 古早
+```
+if (expression) {
+	if (expression2) {
+    } else {
+    	logger.log('error message');
+    }
+} else {
+	logger.log('error message');
+}
+
+```
+
+## 現在
+```
+public class DeviceController {
+    public void sendShutDown()
+    {
+        try {
+        	tryShutDown();
+        } catch (DeviceShotDwonError error) {
+        	logger.log(error);	
+        }
+    }
+    
+    private void tryShutDown() throws DeviceShutDownError {
+    	expression1;
+        expression2;
+        expression3;
+    }
+    
+    private expression1()
+    {
+        ...
+        throw new DeviceShutDownError('error message');
+        ...
+    }
+}
+```
+
+# 在開頭寫下你的 try-catch-finally 敘述
+
+# 使用不檢查型例外(use unchecked exceptions) 
+
+
+# 提供發生例外的相關資訊
+> 一個有益的錯誤訊息  
+> 1. 讓它隨著例外訊息一起傳遞  
+> 2. 訊息中應該包含是哪個操作發生錯誤   
+> 3. 錯誤型態是甚麼 
+
+# 從呼叫者的角度定義例外類別
+##　比較不好的寫法
+```
+ACMPort port  = new ACEMPort(12);
+
+try {
+    port.open();
+} catch (A error) {
+    reportPortError(error);
+    logger.log('A error message');
+} catch (B error) {
+    reportPortError(error);
+    logger.log('B error message');
+} finally {
+    ...
+}
+```
+
+## 比較好的寫法
+```
+localPort port = new LocalPort(12);
+try {
+    port.open();
+} catch (PortDeviceFailure e) {
+   reportError(e);
+   logger.log(e.getMessage(), e);
+} finally {
+    ....
+}
+
+
+public class localPort {
+    private ACMEPort innerPort
+    
+    public localPort(int portNumber) {
+        innerPort = new ACMEPort(portnumber);
+    }
+    
+    pubic void open() {
+        innerPort.open();
+    } catch(A e) {
+        throw new PortDeviceFailure(e);
+    } catch(B e) {
+        throw new PortDeviceFailure(e);
+    }  catch (C e)  {
+        throw new PortDeviceFailure(e);
+    }
+}
+```
+
+
+# 定義正常的程式流程
+
+
+# 不要回傳 null
+
+
+# 不要傳遞 null
+> 不要將 null 傳給函式
+
+# 總結
