@@ -1,9 +1,9 @@
-# Migrations
+# `Migrations`
 
 [Laravel 5.5 migration](https://laravel.com/docs/5.5/migrations)
 ## migration 檔案命名
-1. 建立表格用create - php artisan make:migration create_users_table --create=users
-2. 新增欄位用add - add_votes_to_users_table --table=users
+1. `建立`表格用create - php artisan make:migration create_users_table --create=users
+2. `新增`欄位用add - add_votes_to_users_table --table=users
  
 ## 建立migration檔案
 ```Artisan
@@ -51,7 +51,7 @@ php artisan migrate
 
 
 
-# Seeding
+# `Seeding`
 
 > 在資料庫中產生假資料
  
@@ -146,7 +146,7 @@ php artisan db:seed //全部
 php artisan db:seed --class=UsersTableSeeder //特定seeder
 ```
 
-# Query Builder
+# `Query Builder`
 
 1.提供方便的介面進行資料庫的Query
 2.使用PDO所以可以避免sql injection
