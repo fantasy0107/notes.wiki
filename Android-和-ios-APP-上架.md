@@ -31,13 +31,14 @@ react-native bundle --platform android --entry-file index.js --dev false --bundl
 
 ## 參考
 [react native Generating Signed APK](https://facebook.github.io/react-native/docs/signed-apk-android)
+
 # IOS
 Xcode
 
 1. generic ios devices
 1. Product -> Archieve (在上方 apple 工具列)
 1. 成功會有 upload to app store
-1. google  apple developer -> account (要用上架的帳號)
+1. google apple developer -> account (要用上架的帳號)
 1. TestFlight (在正式上架前可以用這個裝APP) - IOS / 活動 - 看有沒有上傳成功
 
 ```
