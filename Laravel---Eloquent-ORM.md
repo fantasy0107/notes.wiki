@@ -1,3 +1,5 @@
+> 用物件的方式操作 DB record
+ 
 # Model 
 # 概念
 1. 設定下面 properties
