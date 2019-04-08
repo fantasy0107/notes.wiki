@@ -9,29 +9,29 @@ alias apk='cp -rf recover_node_modules/ node_modules/;cd android && ./gradlew as
 react-native bundle --platform android --entry-file index.js --dev false --bundle-output ./android/main.jsbundle --assets-dest ./android --sourcemap-output ./sourcemap.js;'
 ```
 
-# android
-## Generating a signing key (可以用已有的)
-## Generating the release APK - build release 版本
-> 通常這邊容易發生問題要解
-
-## Testing the release build of your app
-
-## 到 google play console
-1. 編輯 android/app/build.gradle -> versionCode / versionName (+1)
-1. apk command(自己建的)(root)
-1. key 放在 android -> app 底下
-1. android -> app -> build -> outputs -> apk -> release -> app_release.apk (發布版本位置)
-1. 版本管理 -> 應用程式版本 -> 內部測試群組 -> 編輯版本
-1. 內部測試 -> 建立新版本 
-1. 上傳 APP - anndroid -> app -> build -> release -> app.apk
-1. 修改版本功能文字
-1. 審核
+# Android
+## 步驟
+1. Generating a signing key (可以用已有的)     
+2. Generating the release APK - build release 版本      
+3. 通常這邊容易發生問題要解      
+4. Testing the release build of your app   
+ 
+5. 上傳 apk 到 google play console
+    1. 編輯 android/app/build.gradle -> versionCode / versionName (+1)
+    1. apk command(自己建的)(root)
+    1. key 放在 android -> app 底下
+    1. android -> app -> build -> outputs -> apk -> release -> app_release.apk (發布版本位置)
+    1. 版本管理 -> 應用程式版本 -> 內部測試群組 -> 編輯版本
+    1. 內部測試 -> 建立新版本 
+    1. 上傳 APP - anndroid -> app -> build -> release -> app.apk
+    1. 修改版本功能文字
+    1. 審核
 
 ## 問題
 
 ## 參考
 [react native Generating Signed APK](https://facebook.github.io/react-native/docs/signed-apk-android)
-# ios
+# IOS
 Xcode
 
 1. generic ios devices
