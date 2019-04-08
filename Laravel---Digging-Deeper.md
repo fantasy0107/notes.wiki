@@ -1,7 +1,7 @@
-# Collection 
+# `Collection` 
 > 方便對 array 進行操作
 
-# 使用
+## 使用 
 ``` 
 $collection = collect([1, 2, 3]);
 ```
@@ -151,7 +151,7 @@ $collection->has('product');
 ```
 
 
-# Artisan Console
+# `Artisan Console`
 # 指令儲存路徑
 ``` 
 app/Console/Commands
