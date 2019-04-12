@@ -1,3 +1,5 @@
+[Vue Cheatsheet](https://vuejs-tips.github.io/cheatsheet/)
+
 # Instance
 ```
 var vm = new Vue({
