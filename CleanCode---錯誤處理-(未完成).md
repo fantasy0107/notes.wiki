@@ -54,6 +54,7 @@ public class DeviceController {
 > 包裹第三方 API 好用得做法
 
 ##　比較不好的寫法
+
 ```
 ACMPort port  = new ACEMPort(12);
 
@@ -71,6 +72,7 @@ try {
 ```
 
 ## 比較好的寫法
+
 ```
 localPort port = new LocalPort(12);
 try {
