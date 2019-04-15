@@ -53,7 +53,7 @@ public class DeviceController {
 # 從呼叫者的角度定義例外類別
 > 包裹第三方 API 好用得做法
 
-##　比較不好的寫法
+## 比較不好的寫法
 
 ```
 ACMPort port  = new ACEMPort(12);
