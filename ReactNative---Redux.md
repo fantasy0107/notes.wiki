@@ -187,3 +187,8 @@ const store = createStore(reducer, applyMiddleware(...middlewares));
 
 - 新舊值造成的渲染問題
 //當 redux 在 reducer 中處理的時候回傳的結果會跟 redux store 中的相對應的 state 比較看有無不同, 有不同才會重新渲染畫面
+
+```
+//array
+var newArray = oldArray.slice(); //複製array 並且是一個新的 array reference 
+```
