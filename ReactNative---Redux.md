@@ -191,4 +191,13 @@ const store = createStore(reducer, applyMiddleware(...middlewares));
 ```
 //array
 var newArray = oldArray.slice(); //複製array 並且是一個新的 array reference 
+
+// object 複製 當只有一層的時候
+var obj1 = { a: 10, b: 20, c: 30 };
+var obj2 = Object.assign({}, obj1);
+
+// object 複製 (不論有幾層前提是要可以被轉成 json 像 function(){}  就不可以, 但是在 redux 中不會有 fun 所以建議用這種)
+var obj1 = { body: { a: 10 } };
+var obj2 = JSON.parse(JSON.stringify(obj1));
 ```
+[js object 深淺拷貝](http://larry850806.github.io/2016/09/20/shallow-vs-deep-copy/)
