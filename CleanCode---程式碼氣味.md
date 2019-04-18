@@ -19,7 +19,10 @@ i++; //increment i
 # 函式
 1. 過多的參數 - 函式的參數不能太多, 沒有最好, 再來是一、二、三，超過三個以上的參數沒有必要   
 2. 輸出行參數 - 輸出型參數是不直覺的  
-3. 旗標參數 - Boolean 大膽的說出該函式做個超過一件的任務  
+```
+appendFooter(s);
+```
+3. 旗標參數 - Boolean 大膽的說出該函式做個超過一件的任務 , 應該被移除 
 4. 被遺棄的函式 - 不會在被呼叫的函式應該被移除  
 
 
@@ -27,7 +30,7 @@ i++; //increment i
 1. 同份原始碼存在多個語言 - 只有一種語言在一個檔案
 2. 明顯該有的行為未被實現 - 遵守最少驚奇原則(the principle of least surprise)
 3. 在邊界上的不正確性 - 不要依賴直你的直覺, 查看所有邊界條件, 然後替這些邊界條件撰寫測試程式
-4. 無視安全規範
+4. 無視安全規範 - 忽視錯誤會付出代價的
 5. 重複的程式碼 - 最重要的規範之一, 不要重複自己(Don't repeat yourself)
 6. 在錯誤抽象層次上的程式碼 - 建立能劃分高層次的一般概念和低層次的細節概念的抽象模型
 7. 基底類別相依於衍生類別 - 將概念分成基底和衍生類別兩種
@@ -38,28 +41,81 @@ i++; //increment i
 9. 被遺棄的程式碼 - 被遺棄的程式碼是不會被執行的
 10. 重直分隔 - 變數和函式應該定義在靠近被使用的地方
 11. 不一致性 - 如果你透過某種方式完成某是, 你就應該透過同樣方式來完成類似的事情
-12. 雜亂的程式碼
-13. 人為的耦合
-14. 特色留戀
-15. 選擇行參數
-16. 迷糊的意圖
-17. 錯置的職責
-18. 不適當的靜態宣告
-19. 使用具解釋性的變數
-20. 函式名稱要說到做到
+12. 雜亂的程式碼 - 保持檔案整潔, 不被使用的程式碼應該被移除
+13. 人為的耦合 - 花點時間去想變數, 常數, 函式應該被放在哪裡, 不要隨便丟在某處
+14. 特色留戀  
+15. 選擇型參數 - 擁有較多的函式比傳遞某些特定的值到函式裡更好
+16. 迷糊的意圖 - 程式碼要盡可能的表達含意, 跨行程式碼或匈牙利命名法以及魔術數字都會模糊作者的意圖
+17. 錯置的職責 - 根據函式的名稱來決定程式碼應該要被放在哪
+18. 不適當的靜態宣告  
+19. 使用具解釋性的變數 - 將程式拆解成許多富有意義的暫存變數
+20. 函式名稱要說到做到 - 如果無法從函式名稱直接看出做甚麼那應該要找一個更好的名稱
 21. 了解演算法
-22. 讓邏輯相依便實體相依
+22. 讓邏輯相依便實體相依 
 23. 用多型取代if/else或switch case
 24. 遵循標準的慣例
 25. 要有名稱的常數取代魔術數字
 26. 要精確
 27. 結構勝於常規
 28. 封裝條件判斷
+```
+if(shouldBeDeleted(timer)) 比
+if(timer.hasExpired() && !timer.isRecurrent()) 好
+```
+
 29. 避免否定的判斷
+```
+if(buffer.shouldCompact()) 比
+if(!buffer.shouldNotCompact()) 好
+```
+
 30. 函式應該只做一件事
-31. 隱藏時序耦合
-32. 不要隨意
-33. 封裝邊界條件
+```
+//做了三件事
+public void pay() {
+  for(Employee e : employees) {
+    if (e.isPayday()) {
+      Money pay = e.calculatePay();
+      e.deliverPay(pay);
+    }
+  }
+}
+
+//拆解成下面
+public void pay()
+{
+   for(Employee e : employees)
+     payIfNecessary(e);
+}
+
+public void payIfNecessary(Employee e) {
+    if (e.isPayday()) {
+       calculateAndDeliverPay()e;
+    }
+}
+
+public void calculateAndDeliverPay(Employee e) {
+   Money pay = e.calculatePay();
+   e.deliverPay(pay);
+}
+```
+
+31. 隱藏時序耦合 - 排列參數與函式順序
+32. 不要隨意 - 組織程式碼要有理由
+33. 封裝邊界條件 
+```
+if (level +1 < tags.length) {
+    parts = new Parse(body, tags, level +1, offset + endTag);
+    body = null;
+}
+
+//封裝
+int nextLevel = level + 1 ;
+if (nextLevel  < tags.length) {
+    parts = new Parse(body, tags, nextLevel , offset + endTag);
+    body = null;
+}
+```
 34. 函式內容應該下降抽象層次一層
 35. 可調整的資料應該放置於高層次
 36. 避免傳導性導覽
