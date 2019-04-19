@@ -40,6 +40,14 @@ static navigationOptions = ({ navigation }) => {
   };
 ```
 
+# 相關 porps
+```
+this.props.navigation.navigate('RouteName') - 推入一個新的 route 到 stack(如果沒有的話)(存在於 stack route 會跳到那頁)
+this.props.navigation.push('RouteName') - 會一直推入 route
+this.props.navigation.goBack() - 會到上一個畫面
+his.props.navigation.popToTop() => 可以回到在 stack 裡的第一個screen
+
+```
 
 # 問題
 ## 如果是在不同的 stack 直接跳過去會沒有返回鍵
