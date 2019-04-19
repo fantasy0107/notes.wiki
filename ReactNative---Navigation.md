@@ -19,14 +19,8 @@ const RootStack = createStackNavigator(
 ```
 [跳多個不同 stack 的解法](https://github.com/react-navigation/react-navigation/issues/697#issuecomment-309359044)
 
-## [在多個 screen 之間移動](https://reactnavigation.org/docs/en/navigating.html)
-- this.props.navigation.goBack() - header bar 會自動顯式返回鍵
-- navigation props 會自動被注入給所有 screen components 
 
-## [傳遞 parameters 給 route](https://reactnavigation.org/docs/en/params.html)
-- this.props.navigation.navigate('RouteName', { /* params go here */ }) - 丟參數給route
-- this.props.navigation.getParam(paramName, defaultValue) - 取得從 navigation 而來的參數
-- this.props.navigation.state.params - 這會是 null 假如沒有參數傳過來
+
 
 ## [編輯 header bar](https://reactnavigation.org/docs/en/headers.html)
 - navigationOptions 
@@ -42,11 +36,20 @@ static navigationOptions = ({ navigation }) => {
 
 # 相關 porps
 ```
-this.props.navigation.navigate('RouteName') - 推入一個新的 route 到 stack(如果沒有的話)(存在於 stack route 會跳到那頁)
-this.props.navigation.push('RouteName') - 會一直推入 route
-this.props.navigation.goBack() - 會到上一個畫面
-his.props.navigation.popToTop() => 可以回到在 stack 裡的第一個screen
+navigation props 會自動被注入給所有 screen components
 
+this.props.navigation
+
+.navigate('RouteName') - 推入一個新的 route 到 stack(如果沒有的話)(存在於 stack route 會跳到那頁)
+.navigate('RouteName', { A : 'value'} ) - 丟參數給route
+.getParam(paramName, defaultValue) - 取得從 navigation 而來的參數
+.state.params - 這會是 null 假如沒有參數傳過來
+
+.push('RouteName') - 會一直推入 route
+.goBack() - 會到上一個畫面
+.popToTop() - 可以回到在 stack 裡的第一個screen
+.pop() - 回到 stack
+.replace() - 取代現在的 route
 ```
 
 # 問題
