@@ -51,6 +51,8 @@ this.props.navigation
 .pop() - 回到 stack
 .replace() - 取代現在的 route
 ```
+[reset/replace/push/pop/popTop 參數](https://reactnavigation.org/docs/en/stack-actions.html)
+
 
 # 問題
 ## 如果是在不同的 stack 直接跳過去會沒有返回鍵
