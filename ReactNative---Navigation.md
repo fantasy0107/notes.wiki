@@ -81,5 +81,7 @@ const itemId = navigation.getParam('itemId', 'NO-ID');
 ```
 
 
-
 [Passing parameters to routes](https://reactnavigation.org/docs/en/params.html)
+
+# 問題
+> 在  navigate 的時候會將 stack 裡的所有 screen 全跑過所以會觸發 componentDidMount ...
