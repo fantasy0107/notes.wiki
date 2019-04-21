@@ -81,3 +81,10 @@ Host github.com
 
 ### 測試連線 github
 > ssh -T git@github.com
+
+# 問題
+1. [merger 錯誤分支](https://stackoverflow.com/questions/42263022/accidentally-merged-in-wrong-branch-to-mine-is-there-a-way-to-remove-these-unwa)
+```
+git revert -m 1 <SHA-1>
+```
+
