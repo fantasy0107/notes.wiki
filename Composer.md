@@ -10,6 +10,7 @@ composer config --list --global
 ```
 composer dump-autoloadd - 更新 autoloader
 composer require vendor/pacakge:version - 安裝套件
+composer require --dev vendor/pacakge:version - 安裝套件(在開發環境時) 
 composer clearcache - 清 cache
 ```
 
