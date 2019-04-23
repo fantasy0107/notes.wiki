@@ -3,8 +3,16 @@
 [react-redux/docs](https://github.com/reduxjs/react-redux/blob/master/docs/GettingStarted.md)
 
 
+# 概念
+```
+Provider - 讓 redux store 在 app 裡可以被存取 
+connect() - 讓 component 和 redux 綁定
+
+```
+[component 綁定 redux store/action ](https://react-redux.js.org/introduction/basic-tutorial#common-ways-of-calling-connect)
+
 #  main pieces
-## <Provider /> - 讓 app 之後的部分可以取得 redux store
+
 ## connect() - 封裝對於 store 的 process  
 * 取得 data from redux store
 * dispatch action to store 從任何的 connected component
