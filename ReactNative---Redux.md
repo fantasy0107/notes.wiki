@@ -213,3 +213,40 @@ var obj2 = JSON.parse(JSON.stringify(obj1));
 # 問題 
 ### [可以用 directory 的方式管理 reducers](https://stackoverflow.com/questions/35442174/javascript-import-from-folder-with-index-js)
 > import reducers from './reducers'; import 資料夾預設會去讀取資料夾裡的 index.js
+
+```
+//reducers/index.js
+
+import user from './user';
+
+
+export default {
+    user
+}
+```
+
+### reducer 裡的寫法
+```
+import { combineReducers } from 'redux';
+import {
+  ADD
+} from '../actions/const';
+
+const A = (state = {}, { type, payload }) => {
+    switch(type)
+    {
+         case ADD:
+             return state;
+         default:
+             return state;
+    }
+}
+
+export default combineReducers({
+  A, //欄位一
+  B, //欄位二
+  C //欄位三
+});
+
+
+```
