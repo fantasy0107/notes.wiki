@@ -209,3 +209,7 @@ var obj1 = { body: { a: 10 } };
 var obj2 = JSON.parse(JSON.stringify(obj1));
 ```
 [js object 深淺拷貝](http://larry850806.github.io/2016/09/20/shallow-vs-deep-copy/)
+
+# 問題 
+### [可以用 directory 的方式管理 reducers](https://stackoverflow.com/questions/35442174/javascript-import-from-folder-with-index-js)
+> import reducers from './reducers'; import 資料夾預設會去讀取資料夾裡的 index.js
