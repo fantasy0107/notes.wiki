@@ -1,4 +1,5 @@
 [json api](https://jsonapi.org/format/)
+[Laravel 5.5 用 resource 表現出 json api](https://medium.com/@dinotedesco/using-laravel-5-5-resources-to-create-your-own-json-api-formatted-api-2c6af5e4d0e8)
 
 # Document Structure
 
@@ -42,6 +43,83 @@ MAY
 }
 ```
 
+## Fetching Data 
+
+```
+// 200
+{
+  "links": {
+    "self": "http://example.com/articles/1"
+  },
+  "data": {
+    "type": "articles",
+    "id": "1",
+    "attributes": {
+      "title": "JSON:API paints my bikeshed!"
+    },
+    "relationships": {
+      "author": {
+        "links": {
+          "related": "http://example.com/articles/1/author"
+        }
+      }
+    }
+  }
+}
+```
+
+## Creating Resources
+```
+// POST /photos HTTP/1.1
+{
+  "data": {
+    "type": "photos",
+    "attributes": {
+      "title": "Ember Hamster",
+      "src": "http://example.com/images/productivity.png"
+    },
+    "relationships": {
+      "photographer": {
+        "data": { "type": "people", "id": "9" }
+      }
+    }
+  }
+}
+```
+
+## Updating Resources
+```
+PATCH /articles/1 HTTP/1.1
+{
+  "data": {
+    "type": "articles",
+    "id": "1",
+    "attributes": {
+      "title": "To TDD or Not"
+    }
+  }
+}
+```
+
+## Deleting Resources
+```
+DELETE /photos/1 HTTP/1.1
+```
+
+
+## Error Objects
+```
+id -  a unique identifier for this particular occurrence of the problem.
+links - a links object containing the following members
+status - the HTTP status code applicable to this problem, expressed as a string value
+code - an application-specific error code, expressed as a string value
+title - a short, human-readable summary of the problem that SHOULD NOT change from occurrence to occurrence of the problem
+detail - a human-readable explanation specific to this occurrence of the problem
+source - an object containing references to the source of the error, optionally including any of the following members
+
+meta - a meta object containing non-standard meta-information about the error
+```
+
 2. an array of resource objects - an array of resource identifier objects, or an empty array ([])
 
 
@@ -59,5 +137,114 @@ links - a links object related to the primary data
 included - an array of resource objects that are related to the primary data and/or each other 
 
 
-
+```
+{
+    "data": [
+        {
+            "type": "articles",
+            "id": "1",
+            "attributes": {
+                "title": "JSON API paints my bikeshed!"
+            },
+            "relationships": {
+                "author": {
+                    "links": {
+                        "self": "http://127.0.0.1:8000/api/articles/1/relationships/author",
+                        "related": "http://127.0.0.1:8000/api/articles/1/author"
+                    },
+                    "data": {
+                        "type": "people",
+                        "id": "9"
+                    }
+                },
+                "comments": {
+                    "data": [
+                        {
+                            "type": "comments",
+                            "id": "5"
+                        },
+                        {
+                            "type": "comments",
+                            "id": "9"
+                        }
+                    ],
+                    "links": {
+                        "self": "http://127.0.0.1:8000/api/articles/1/relationships/comments",
+                        "related": "http://127.0.0.1:8000/api/articles/1/comments"
+                    }
+                }
+            },
+            "links": {
+                "self": "http://127.0.0.1:8000/api/articles/1"
+            }
+        }
+    ],
+    "links": {
+        "first": "http://127.0.0.1:8000/api/articles?page=1",
+        "last": "http://127.0.0.1:8000/api/articles?page=1",
+        "prev": null,
+        "next": null,
+        "self": "http://127.0.0.1:8000/api/articles"
+    },
+    "meta": {
+        "current_page": 1,
+        "from": 1,
+        "last_page": 1,
+        "path": "http://127.0.0.1:8000/api/articles",
+        "per_page": 15,
+        "to": 1,
+        "total": 1
+    },
+    "included": [
+        {
+            "type": "people",
+            "id": "9",
+            "attributes": {
+                "first-name": "Dan",
+                "last-name": "Gebhardt",
+                "twitter": "dgeb"
+            },
+            "links": {
+                "self": "http://127.0.0.1:8000/api/authors/9"
+            }
+        },
+        {
+            "type": "comments",
+            "id": "5",
+            "attributes": {
+                "body": "First!"
+            },
+            "relationships": {
+                "author": {
+                    "data": {
+                        "type": "people",
+                        "id": "2"
+                    }
+                }
+            },
+            "links": {
+                "self": "http://127.0.0.1:8000/api/comments/5"
+            }
+        },
+        {
+            "type": "comments",
+            "id": "9",
+            "attributes": {
+                "body": "I like XMP better"
+            },
+            "relationships": {
+                "author": {
+                    "data": {
+                        "type": "people",
+                        "id": "9"
+                    }
+                }
+            },
+            "links": {
+                "self": "http://127.0.0.1:8000/api/comments/9"
+            }
+        }
+    ]
+}
+```
 
