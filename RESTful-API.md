@@ -251,7 +251,10 @@ GET /people?sort=age,name //多個 (asc)
 GET /articles?sort=-created,title  (desc)
 ```
 1. 可以有 Pagination - 分頁
-1. 可以有 Filtering - 
+1. 可以有 Fieldsets - 只取得特定資源和相關關聯資源的欄位
+```
+GET /articles?include=author&fields[articles]=title,body&fields[people]=name
+```
 
 ### HTTP method - Delete
 1. 刪掉特定資源
