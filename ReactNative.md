@@ -21,7 +21,7 @@
 2. [FlatList 列表](https://facebook.github.io/react-native/docs/flatlist)
 
 ```
-data - 要顯示的資料 
+data - 要顯示的資料 (array)
 ListHeaderComponent - 在最前面增加 component
 ListFooterComponent - 在最尾巴增加 component
 onEndReached - 當到底部會執行的動作
