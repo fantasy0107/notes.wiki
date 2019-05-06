@@ -256,6 +256,7 @@ GET /articles?sort=-created,title  (desc)
 ```
 GET /articles?include=author&fields[articles]=title,body&fields[people]=name
 ```
+1. Provide filtering, sorting, field selection and paging for collections
 
 ### HTTP method - Delete
 1. 刪掉特定資源
