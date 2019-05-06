@@ -1,3 +1,9 @@
+# 開發流程
+1. 先看看有沒有可以用的api - 要有 api 文件查詢
+1. [判斷要用的 http method](https://github.com/fantasy0107/notes/wiki/RESTful-API/_edit#http-%E8%B3%87%E6%BA%90)
+1. [成功和失敗所要回傳的狀態碼](https://github.com/fantasy0107/notes/wiki/RESTful-API/_edit#%E7%8B%80%E6%85%8B%E7%A2%BC)
+1. 回傳格式 ex: json api
+
 > 是一種設計風格或者規範也就是說不遵守也可以
 
 # 為什麼要重視 API 設計
@@ -103,17 +109,13 @@
 
 
 # 範例
-## Restful
-1. /api/files/ ( GET -> 得到檔案 )
-1. /api/files/ ( POST -> 新增檔案 )
-1. /api/files/ ( PUT -> 更新檔案)
-1. /api/files/ ( DELETE -> 刪除檔案 )
 
-## 一般
-1. /api/get_file/ ( 得到檔案 )
-1. /api/upload_file/ ( 新增檔案 )
-1. /api/update_file/ ( 更新檔案 )
-1. /api/delete_file/ ( 刪除檔案 )
+|   | GET - 得到檔案  | POST - 新增檔案  | PUT - 更新檔案  | DELETE - 刪除檔案  |
+|---|---|---|---|---|
+|  Restful | GET - /api/files/  |  POST - /api/files/ |  PUT  - /api/files/  | DELETE  - /api/files/  |
+|  一般 | /api/get_file/  | /api/upload_file/  | /api/update_file/   |  /api/delete_file/  |
+
+
 
 # 概念
 > REST = Resource Representational State Transfer 
@@ -234,11 +236,22 @@ PATCH   | no  | no
 * 一些資源可能只支持部分 method
   * /v1/TopSecretReport 應該只有 get
 
+
+
 ### HTTP method - Get
 1. 讀取資源 (Readonly)
 1. 只有 get 才用 queryString
 1. 以 id 結尾通常是讀取單一物件 ex: /v1/users/987
 1. 沒有以 id 為結尾的讀取 collection
+1. 可以有 include  去取得主要資源的關聯資源
+1. 可以有 sort
+```
+GET /people?sort=age  // 單一 (asc)
+GET /people?sort=age,name //多個 (asc)
+GET /articles?sort=-created,title  (desc)
+```
+1. 可以有 Pagination - 分頁
+1. 可以有 Filtering - 
 
 ### HTTP method - Delete
 1. 刪掉特定資源
@@ -249,6 +262,7 @@ PATCH   | no  | no
 1. 一般會把資源 ID 返回給用戶
 1. 延伸思考 : 在穩定定網路底下, 用戶建立一份資源時卻發出兩次 post 怎麼辦
 1. HTTP post 定義為 non-idempotent, 但是他沒有禁止你自行解決 idempotent 的問題
+1. 自己的觀點 - 也可以用在搜尋和一個商業邏輯的行為(url用動名詞)
 
 ### HTTP method - Patch
 * 改動資源的部分內容
