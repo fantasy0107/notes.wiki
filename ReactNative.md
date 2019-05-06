@@ -20,6 +20,11 @@
 
 2. [FlatList 列表](https://facebook.github.io/react-native/docs/flatlist)
 
+```
+ListHeaderComponent - 在最前面增加 component
+ListFooterComponent - 在最尾巴增加 component
+```
+
 > 在 flatList 外用scrollView 包會一直觸發 onEnd
 
 [當看到的item發生改變 - props - onViewableItemsChanged](https://stackoverflow.com/questions/45868284/how-to-get-currently-visible-index-in-rn-flat-list)  
@@ -46,6 +51,10 @@ onViewableItemsChanged={this.handleViewableItemsChanged}
 
 3. [ScrollView 可滑動 view](https://facebook.github.io/react-native/docs/using-a-scrollview)
 4. [TouchableOpacity 可以按的](https://facebook.github.io/react-native/docs/touchableopacity)
+5. style props
+```
+zIndex : 垂直的等級
+```
 
 [react native element -  ui components](https://react-native-training.github.io/react-native-elements/docs/0.19.1/getting_started.html)  
 [React Navigation - route](https://reactnavigation.org/docs/en/getting-started.html)
