@@ -13,6 +13,16 @@
 [Layout Props](https://facebook.github.io/react-native/docs/layout-props)  
 [FlexBox](https://facebook.github.io/react-native/docs/flexbox)
 
+可以用array map 去印出view
+```
+ { 
+    SampleNameArray.map((item, key)=>(
+         <Text key={key} style={styles.TextStyle} onPress={ this.SampleFunction.bind(this, item) }> { item } </Text>)
+    )
+}
+```
+
+
 #  components
 ## react native
 1. [Text 文字](https://facebook.github.io/react-native/docs/text)  
