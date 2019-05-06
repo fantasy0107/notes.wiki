@@ -1,5 +1,6 @@
 # 開發流程
 1. 先看看有沒有可以用的api - 要有 api 文件查詢
+1. api 要有版本
 1. [判斷要用的 http method](https://github.com/fantasy0107/notes/wiki/RESTful-API#http-%E8%B3%87%E6%BA%90)
 1. [成功和失敗所要回傳的狀態碼](https://github.com/fantasy0107/notes/wiki/RESTful-API#%E7%8B%80%E6%85%8B%E7%A2%BC)
 1. 回傳格式 ex: json api
