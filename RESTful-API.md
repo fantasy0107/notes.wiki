@@ -297,3 +297,5 @@ set age = age +1
 [認識 RESTful API](https://github.com/twtrubiks/django-rest-framework-tutorial/tree/master/RESTful-API-Tutorial)    
 [簡明RESTful API設計要點](https://tw.twincl.com/programming/*641y)    
 [淺談 RESTful api](https://github.com/TritonHo/slides/blob/master/Taipei%202016-04%20talk/RESTful%20API%20Design-tw-2.1.pdf)
+
+[json api 教學](https://laravel-news.com/json-api-introduction)
