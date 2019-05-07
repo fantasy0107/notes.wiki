@@ -171,3 +171,19 @@ component.android.js
 //使用方式 - 不指定副檔名 - 這樣會去自動載入該平台(ios/android)檔案
 import component from './component'
 ```
+
+## [google play 上架 64 bit 問題](https://github.com/facebook/react-native/issues/2814)
+
+>  此版本不符合 Google Play 的 64 位元版本規定   
+>  下列適用於 64 位元裝置的 APK 或應用程式套件只有 32 位元的原生程式碼：2019050701。  
+>  自 2019年8月1日起，所有版本都必須符合 Google Play 的 64 位元版本規定。  
+
+```
+android -> app -> build.gradle -> 
+
+defaultConfig {
+   ndk {
+       abiFilters "armeabi-v7a", "x86" ,"x86_64" //加這個
+   }
+}
+```
