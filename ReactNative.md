@@ -28,6 +28,10 @@
 1. [Text 文字](https://facebook.github.io/react-native/docs/text)  
 [字形](https://github.com/react-native-training/react-native-fonts)
 
+
+color - #e4e4e499 = #e4e4e4 (顏色) + 99 (透明度)  
+[透明度百分比 16進位](https://blog.csdn.net/ouyang_peng/article/details/51896521)
+
 2. [FlatList 列表](https://facebook.github.io/react-native/docs/flatlist)
 
 ```
