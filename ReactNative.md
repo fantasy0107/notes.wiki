@@ -23,6 +23,19 @@
 ```
 
 
+```
+// ref props 可以指定 component 
+<TextInput
+    ref={input => this.textInput = input}
+    onSubmitEditing={this.onSubmitEditing.bind(this)
+/>
+
+使用
+focus() {
+    this.textInput.focus()
+}
+```
+
 #  components
 ## react native
 1. [Text 文字](https://facebook.github.io/react-native/docs/text)  
@@ -40,7 +53,8 @@ ListHeaderComponent - 在最前面增加 component
 ListFooterComponent - 在最尾巴增加 component
 onEndReached - 當到底部會執行的動作
 onEndReachedThreshold - 多遠算到底部
-onViewableItemsChanged - 當看到的畫面產生改變
+onViewableItemsChanged - 當看到的畫面產生改變 (要搭配 viewabilityConfig props)
+horizontal - 是否要用讓 item 用水平方式呈現? 
 ```
 
 > 在 flatList 外用scrollView 包會一直觸發 onEnd
