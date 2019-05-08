@@ -22,7 +22,7 @@
 }
 ```
 
-
+[ref 使用](https://stackoverflow.com/questions/43936486/react-native-flatlist-get-refs-to-scroll)
 ```
 // ref props 可以指定 component 
 <TextInput
