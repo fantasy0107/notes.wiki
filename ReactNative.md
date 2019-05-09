@@ -91,6 +91,26 @@ zIndex : 垂直的等級
 [react native element -  ui components](https://react-native-training.github.io/react-native-elements/docs/0.19.1/getting_started.html)  
 [React Navigation - route](https://reactnavigation.org/docs/en/getting-started.html)
 
+6. 動畫 Animated
+interpolate () 插值 - 將輸入值轉成輸出值
+```
+const rotation = this.mode.interpolate({
+            inputRange: [0, 1],
+            outputRange: ['0deg', '45deg']
+        });
+
+搭配 Animated.View
+<Animated.View style={{
+  transform: [
+     {rotate: rotation}
+  ]
+}}>
+
+Animated.View 相關的 style 會跟 interpolate 的值做連動
+```
+
+
+
 # 專案架構目錄
 1. android - android 原生專案程式碼 
 1. ios - ios 原生專案程式碼
