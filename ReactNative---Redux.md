@@ -250,3 +250,6 @@ export default combineReducers({
 
 
 ```
+
+# redux 用 array 會有問題 
+redux 不知道在 array 裡面的值是否有改過 所以會一直render 重跑
