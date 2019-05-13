@@ -232,6 +232,11 @@ HAVING condition
 ORDER BY column_name(s);
 ```
 
+# function 
+```
+uninx 時間 => UNIX_TIMESTAMP //  沒有設定就是當下時間
+```
+
 # 其它
 1. [風格](https://www.sqlstyle.guide/zh-tw/)
 
