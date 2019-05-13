@@ -225,3 +225,30 @@ defaultConfig {
    }
 }
 ```
+
+# android
+追蹤 leak => Android Studio Profiler
+![Android Studio Profiler](https://cdn-images-1.medium.com/max/1600/1*yiVrmGb4j6asCxxzoXchtw.png)
+
+
+
+
+# ios
+https://medium.freecodecamp.org/finding-memory-leaks-react-native-app-ios-46e6eeb50c8c
+
+## 追蹤 leak
+```
+XCode → Product → Profile (⌘ + i)
+按下紅點開始追蹤
+```
+![Alt text](https://cdn-images-1.medium.com/max/1600/1*GBXGQzsr6UMzKiJ0vG29IQ.png)
+
+
+## 常見的導致 memory leak 問題
+https://blog.swmansion.com/hunting-js-memory-leaks-in-react-native-apps-bd73807d0fde
+
+1. Unreleased timers/listeners added in componentDidMount  
+> 解法: compnentWillUnmount 釋放
+
+
+2. Closure scope leaks
