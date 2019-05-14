@@ -108,6 +108,8 @@ php artisan email:send 1 --queue=default
 email:send {user} {--queue=default}
 ```
 
+
+
 # 取得輸入
 
 ```
@@ -149,6 +151,13 @@ $password = $this->secret('What is the password?');
 
 # 註冊command
 所有在 app/Console/Commands 底下的都會被自動註冊
+
+## 問題
+在 command 中執行 api route
+```
+$request = Request::create('/jakeTest', 'GET');
+$this->info(app()['Illuminate\Contracts\Http\Kernel']->handle($request));
+```
 
 
 
