@@ -149,3 +149,8 @@ $password = $this->secret('What is the password?');
 
 # 註冊command
 所有在 app/Console/Commands 底下的都會被自動註冊
+
+
+
+# Task Scheduling
+
