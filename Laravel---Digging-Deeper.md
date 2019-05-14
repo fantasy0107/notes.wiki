@@ -17,6 +17,9 @@ $collection = collect([1, 2, 3]);
 ```
 max - item 最大值
 each - 瀏覽整個 collection 的 item
+
+return true => continue
+return false => break
 $collection = $collection->each(function ($item, $key) {
     //
 });
@@ -58,99 +61,65 @@ $collection->has('product');
 
 
 # `Artisan Console`
+
+> 註冊command - 所有在 app/Console/Commands 底下的都會被自動註冊
+
+
+```PHP           
 # 指令儲存路徑
-``` 
 app/Console/Commands
-```
 
 # 建立指令
-
-```
 php artisan make:command SendEmails
-```
 
 # 指令結構
+1. signature 輸入指令的方式 (顯示在 php artisan)
+2. description  指令描述 (顯示在 php artisan)
+3. handle 則是當你執行指令時做的事情
 
-1. signature 輸入指令的方式
-2. description  指令描述
-
-上面這兩個 property 會顯示在list指令  
-
-handle 則是當你執行指令時做的事情  
-
-# 定義輸入
-可能會需要 arguments 或 options  
+## 定義輸入
+可能會需要 arguments 或 options 
 
 ## arguments
-
-```
-需要 user
 protected $signature = 'email:send {user}';
 
-// Optional argument...
+### Optional argument...
 email:send {user?}
 
-// Optional argument with default value...
+### Optional argument with default value...
 email:send {user=foo}
-```
 
-## options
-
-```
+### options
 protected $signature = 'email:send {user} {--queue}';
 
-//Options With Values
+### Options With Values
 protected $signature = 'email:send {user} {--queue=}';
 
-php artisan email:send 1 --queue=default
-
-// default
+### default
 email:send {user} {--queue=default}
-```
 
-
-
-# 取得輸入
-
-```
-public function handle()
-{
-    $userId = $this->argument('user');
+### 取得輸入
+$userId = $this->argument('user');
     
-    //取得 arguments  Array
-    $arguments = $this->arguments();
+//取得 arguments  Array
+$arguments = $this->arguments();
     
-    //特定 option
-    $queueName = $this->option('queue');
+//特定 option
+$queueName = $this->option('queue');
     
-    //全部option
-    $options = $this->options();
-}
-```
+//全部option
+$options = $this->options();
 
 # 詢問
 ## 一般
-```
-public function handle()
-{
-    $name = $this->ask('What is your name?');
-}
-```
+$name = $this->ask('What is your name?');
+
 # 輸出錯誤
-```
-public function handle()
-{
-    $this->error('Something went wrong!');
-}
-```
+$this->error('Something went wrong!');
 
 ## 會隱藏輸入
-```
 $password = $this->secret('What is the password?');
 ```
-
-# 註冊command
-所有在 app/Console/Commands 底下的都會被自動註冊
 
 ## 問題
 在 command 中執行 api route
@@ -158,6 +127,7 @@ $password = $this->secret('What is the password?');
 $request = Request::create('/jakeTest', 'GET');
 $this->info(app()['Illuminate\Contracts\Http\Kernel']->handle($request));
 ```
+
 
 
 
