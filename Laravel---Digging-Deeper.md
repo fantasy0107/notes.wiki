@@ -154,3 +154,9 @@ $password = $this->secret('What is the password?');
 
 # Task Scheduling
 
+[關掉](https://stackoverflow.com/questions/31920015/stop-a-laravel-scheduled-command-once-stared)
+```
+ps -fe | grep artisan
+
+刪掉前兩個
+```
