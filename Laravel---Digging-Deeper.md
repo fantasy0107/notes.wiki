@@ -133,9 +133,39 @@ $this->info(app()['Illuminate\Contracts\Http\Kernel']->handle($request));
 
 # Task Scheduling
 
+設定cronjob
+```
+到你的 Linux 主機使用編輯排程指令。
+crontab -e
+加入設定。
+* * * * * php /path-to-your-project/artisan schedule:run >> /dev/null 2>&1
+```
+
+[Laravel Task Scheduling 設定](http://carlleesnote.blogspot.com/2018/01/laravel-task-scheduling.html)
+
+
+```php         
+
+//App\Console\Kernel
+
+# Scheduling Artisan Commands
+$schedule->command('emails:send --force')->daily();
+$schedule->command(EmailsCommand::class, ['--force'])->daily();
+
+# Scheduling Queued Jobs
+$schedule->job(new Heartbeat)->everyFiveMinutes();
+
+# Scheduling Shell Commands
+$schedule->exec('node /home/forge/script.js')->daily();
+```
+[Schedule Frequency Options 頻率](https://laravel.com/docs/5.5/scheduling#schedule-frequency-options)
+
+
+
 [關掉](https://stackoverflow.com/questions/31920015/stop-a-laravel-scheduled-command-once-stared)
 ```
 ps -fe | grep artisan
 
 刪掉前兩個
 ```
+
