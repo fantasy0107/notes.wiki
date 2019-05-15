@@ -119,6 +119,24 @@ $this->error('Something went wrong!');
 
 ## 會隱藏輸入
 $password = $this->secret('What is the password?');
+
+# 輸出訊息到 console 畫面
+$this->info('Display this on the screen'); // green
+$this->error('Something went wrong!'); // red
+$this->line('Display this on the screen'); // uncolored
+
+# 進度條 Progress Bars
+
+$users = App\User::all();
+$bar = $this->output->createProgressBar(count($users));
+foreach ($users as $user) {
+    $this->performTask($user);
+
+    $bar->advance();
+}
+$bar->finish();
+
+
 ```
 
 ## 問題
