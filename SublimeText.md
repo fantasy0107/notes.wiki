@@ -62,6 +62,6 @@ sftp-config.json
 
 # ReactNative 相關套件
 
-```
+[套件相關](https://www.jianshu.com/p/0427629bd111)
 React ES6 Snippets - 語法提示
-```
+
