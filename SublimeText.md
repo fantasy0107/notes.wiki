@@ -64,4 +64,26 @@ sftp-config.json
 
 [套件相關](https://www.jianshu.com/p/0427629bd111)
 React ES6 Snippets - 語法提示
+eslint -  
+[airbnb 相關的eslint 設定](https://github.com/doasync/eslint-config-airbnb-standard)
+```
+npm install --global eslint-config-airbnb-standard
+
+Sublime Text 3
+
+# SublimeLinter
+"paths": {
+    "linux": [
+        "~/.nvm/versions/node/v8.8.1/bin"
+    ],
+    "osx": [],
+    "windows": ["%AppData%\\npm"]
+}
+
+.eslintrc
+{
+  "extends": ["airbnb-standard"]
+}  
+
+```
 
