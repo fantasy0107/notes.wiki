@@ -80,10 +80,29 @@ Sublime Text 3
     "windows": ["%AppData%\\npm"]
 }
 
+// airbnb
 .eslintrc
 {
   "extends": ["airbnb-standard"]
 }  
 
+// 只檢查沒用到的變數
+.eslintrc
+{
+    "parser": "babel-eslint",
+    "env":
+    {
+        // I write for browser
+        "browser": true,
+        // in CommonJS
+        "node": true,
+        "es6" : true
+    },
+    // To give you an idea how to override rule options:
+    "rules":
+    {
+        "no-unused-vars": ["error", { "vars": "all", "args": "after-used", "ignoreRestSiblings": false }]
+    }
+}
 ```
 
