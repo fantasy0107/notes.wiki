@@ -101,7 +101,8 @@ Sublime Text 3
     // To give you an idea how to override rule options:
     "rules":
     {
-        "no-unused-vars": ["error", { "vars": "all", "args": "after-used", "ignoreRestSiblings": false }]
+        "no-unused-vars": 2,
+        "react/prop-types": 0,
     }
 }
 ```
