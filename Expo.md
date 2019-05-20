@@ -13,5 +13,6 @@ expo start
 > Couldn't adb reverse: Invalid source port: 'null' - When connecting phone via usb
 
 ```
+expo start
 expo start --lan
 ```
