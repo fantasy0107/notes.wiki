@@ -227,6 +227,9 @@ defaultConfig {
 ```
 
 # android
+
+path : View -> tool windows -> profiler
+
 追蹤 leak => Android Studio Profiler
 ![Android Studio Profiler](https://cdn-images-1.medium.com/max/1600/1*yiVrmGb4j6asCxxzoXchtw.png)
 
