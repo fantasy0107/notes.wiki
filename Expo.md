@@ -16,3 +16,12 @@ expo start
 expo start
 expo start --lan
 ```
+
+> _react["default"].memo is not a function. (In '_react["defaults"].memo(connectFunction)', '_react["defaults"].memo' is undefined.
+
+```
+解法:降版本
+yarn install react-redux@6.0.1
+expo r -c // 清 cache
+
+```
