@@ -161,6 +161,12 @@ windows => android
 1. android 上目前樣式效果支援程度還差一些
 
 # 問題
+## 可能的卡頓狀況
+```
+圖片太大張 解析度太大 => 解法修正 圖片大小
+```
+
+
 ## com.android.ddmlib.InstallException: INSTALL_FAILED_DEXOPT
 > 移除 app 重新安裝
 
