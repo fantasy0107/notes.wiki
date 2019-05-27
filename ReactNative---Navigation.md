@@ -35,7 +35,7 @@ static navigationOptions = ({ navigation }) => {
 ```
 
 # 相關 porps
-```
+```javascript                   
 navigation props 會自動被注入給所有 screen components
 
 this.props.navigation
@@ -46,10 +46,23 @@ this.props.navigation
 .state.params - 這會是 null 假如沒有參數傳過來
 
 .push('RouteName') - 會一直推入 route
-.goBack() - 會到上一個畫面
+navigation.push(routeName, params, action)
+
+.goBack() - 會到上一個畫面 
+navigation.goBack(SCREEN_KEY_B) // will go to screen A FROM screen B 
+
 .popToTop() - 可以回到在 stack 裡的第一個screen
+
 .pop() - 回到 stack
+navigation.pop(n)
+
 .replace() - 取代現在的 route
+navigation.replace(routeName, params, action)
+
+.dismiss() -  dismiss the current stack
+
+.reset() -  wipe the navigator state and replace it with the result of several actions
+
 ```
 [reset/replace/push/pop/popTop 參數](https://reactnavigation.org/docs/en/stack-actions.html)
 
