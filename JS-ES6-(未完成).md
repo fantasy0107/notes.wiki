@@ -181,8 +181,6 @@ import greet from './formalities';
 ## import / export 
 
 ```javascript            
-import
-
 // Name exports
 import { square, diag } from 'lib';
 import * as lib from 'lib';
