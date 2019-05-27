@@ -178,19 +178,25 @@ import { greet } from './formalities';
 import greet from './formalities';
 ```
 
-## import
+## import / export 
+
+```javascript            
+import
+
+// Name exports
+import { square, diag } from 'lib';
+import * as lib from 'lib';
+
+console.log(square(11)); // 121
+console.log(lib.square(11)); // 121
+
+// Default exports
+export default function () { ... };
+import myFunc from 'myFunc';
+myFunc();
 
 ```
-//基本
-import React, { Component } from 'react';
-import { connect } from 'react-redux' 
-import { Actions } from 'react-native-router-flux';
-import { A,C,C....} from 'react-native'
 
-//自己的
-import { A, B, C } from './actions';
-
-```
 
 # 參考資料
 [A Brief Overview of ES6 for React Native Developers](https://medium.com/the-react-native-log/a-brief-overview-of-es6-for-react-native-developers-15e7c68315da)
