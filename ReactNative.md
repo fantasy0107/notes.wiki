@@ -30,7 +30,7 @@
     onSubmitEditing={this.onSubmitEditing.bind(this)
 />
 
-使用
+使用 component 提供的 Methods
 focus() {
     this.textInput.focus()
 }
