@@ -6,7 +6,7 @@ cmd + p + 輸入檔名 -> 找檔案
 cmd + p + ":" + 行數 -> 到特定行數
 cmd + (shift) + f -> 搜尋
 
-ctrl+-
+ctrl+-  回到上一步的位置
 ```
 
 # windows 快捷鍵
