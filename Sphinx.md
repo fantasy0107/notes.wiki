@@ -65,6 +65,7 @@ index TableName
 ###  linux 編輯檔案
 ```
 nano /aaa/sphinx.conf
+nano 搜尋 - ^W    search or find some text in nano
 ```
 
 ### [複製/上傳檔案](https://blog.gtwang.org/linux/linux-scp-command-tutorial-examples/)
