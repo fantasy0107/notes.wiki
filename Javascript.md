@@ -1,3 +1,5 @@
+# JS ES6 (未完成)
+
 [ES6 cheat sheet](https://github.com/DrkSephy/es6-cheatsheet)
 
 # [var / let & const](https://github.com/DrkSephy/es6-cheatsheet#var-versus-let--const) 
