@@ -1,3 +1,13 @@
+# Javascript
+### array method
+
+```javascript        
+// forEach 跑每一個item 
+array1.forEach(function(element, index) {
+  console.log(element);
+});
+```
+
 # JS ES6 (未完成)
 
 [ES6 cheat sheet](https://github.com/DrkSephy/es6-cheatsheet)
