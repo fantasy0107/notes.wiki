@@ -45,6 +45,7 @@ $table->bigIncrements('id');
 ## 執行migrate
 ```Artisan
 php artisan migrate
+php artisan migrate:rollback // 回到上一步
 ```
 
 
