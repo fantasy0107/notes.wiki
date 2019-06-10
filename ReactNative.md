@@ -262,7 +262,7 @@ https://blog.swmansion.com/hunting-js-memory-leaks-in-react-native-apps-bd73807d
 
 2. Closure scope leaks
 
-## 使用 FormData
+## 使用 FormData 時必須要用自己的 物件格式 
 
 [stackoverflow 解法](https://stackoverflow.com/questions/44838357/react-native-send-multipart-form-data-through-http)     
 [FormData 原始碼](https://github.com/facebook/react-native/blob/v0.46.0/Libraries/Network/FormData.js#L79)
