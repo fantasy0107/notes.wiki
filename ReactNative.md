@@ -261,3 +261,22 @@ https://blog.swmansion.com/hunting-js-memory-leaks-in-react-native-apps-bd73807d
 
 
 2. Closure scope leaks
+
+## 使用 FormData
+
+[stackoverflow 解法](https://stackoverflow.com/questions/44838357/react-native-send-multipart-form-data-through-http)     
+[FormData 原始碼](https://github.com/facebook/react-native/blob/v0.46.0/Libraries/Network/FormData.js#L79)
+```javascript     
+
+FormData.append(key, value);
+當value 是物件時會做額外的處理 必須要有 uri , type, name 而 數字或文字不會
+
+var example = {
+    uri: uriFromCameraRoll,
+    type: 'image/jpeg',
+    name: 'photo.jpg',
+};
+
+所以當要處理自己的物件時 先轉成 json string 在後端轉回來再做處理
+
+```
