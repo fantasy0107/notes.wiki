@@ -279,4 +279,7 @@ var example = {
 
 所以當要處理自己的物件時 先轉成 json string 在後端轉回來再做處理
 
+傳多個檔案陣列要以 file[] 為key且為結尾 的名稱 ex: 
+FormData.append('file[]', example); // 標準
+FormData.append('xxxxxfile[]', example); //自定義
 ```
