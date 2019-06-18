@@ -283,3 +283,7 @@ var example = {
 FormData.append('file[]', example); // 標準
 FormData.append('xxxxxfile[]', example); //自定義
 ```
+
+## support / androidx
+[Android Material and appcompat Manifest merger failed
+](https://stackoverflow.com/questions/51793345/android-material-and-appcompat-manifest-merger-failed)  
