@@ -287,3 +287,4 @@ FormData.append('xxxxxfile[]', example); //自定義
 ## support / androidx
 [Android Material and appcompat Manifest merger failed
 ](https://stackoverflow.com/questions/51793345/android-material-and-appcompat-manifest-merger-failed)  
+[Androidx和Android support库共存问题解决](https://www.jianshu.com/p/f7a7a8765294)
