@@ -79,7 +79,13 @@ onViewableItemsChanged={this.handleViewableItemsChanged}
 />
 ```
 
+[要讓 Flatlist 知道除了 data props 有資料改變的props 是用 extradata](https://github.com/facebook/react-native/issues/14125  )
+  
+  
+```javascript 
 
+<FlatList data={...} extraData={this.state} .../>
+```
 
 3. [ScrollView 可滑動 view](https://facebook.github.io/react-native/docs/using-a-scrollview)
 4. [TouchableOpacity 可以按的](https://facebook.github.io/react-native/docs/touchableopacity)
