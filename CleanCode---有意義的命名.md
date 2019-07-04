@@ -154,7 +154,7 @@ HolyHandGrenade(神聖手榴彈)
 wheck(重敲猛擊) 代表 kill
 ```
 
-# 每個概念使用一個詞 [相關筆記](https://diverbox.org/@%E9%AD%8F%E9%B4%BB%E5%93%B2/%E5%91%BD%E5%90%8D-5bab890abb892)
+# 每個概念使用一個詞 [相關筆記](https://xralphack.com/@%E9%AD%8F%E9%B4%BB%E5%93%B2/%E5%91%BD%E5%90%8D-5bab890abb892)
 > 替抽象概念挑選一個詞並堅持使用它
 
 ```
