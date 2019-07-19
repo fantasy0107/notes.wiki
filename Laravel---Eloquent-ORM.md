@@ -738,3 +738,38 @@ public function getIsAdminAttribute()
 \\Controller
 return $user->append('is_admin')->toArray();
 ```
+
+# Relationships
+
+## 問題 hasManyThrought 的參數
+
+```
+// 拿到 countries 的 posts
+countries
+    id - integer
+    name - string
+
+users
+    id - integer
+    country_id - integer
+    name - string
+
+posts
+    id - integer
+    user_id - integer
+    title - string
+
+
+public function posts()
+    {
+        return $this->hasManyThrough(
+            'App\Post', // 目標的model
+            'App\User', // 中介的model
+            'country_id', // Foreign key on users table... // 中介model 參考的 foregin key
+            'user_id', // Foreign key on posts table... // 目標model 參考的 foregin key
+            'id', // Local key on countries table... // 主要model 的 primary key
+            'id' // Local key on users table... // 中介model 的 primary key 
+        );
+    }
+```
+
