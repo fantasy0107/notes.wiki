@@ -1,6 +1,6 @@
 # 技巧
 1. 取值的時候拿單一值, 盡量不要拿object, array
-
+2. 用 array 會有問題  -  redux 不知道在 array 裡面的值是否有改過 所以會一直render 重跑
 
 > state container 
 
