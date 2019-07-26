@@ -1,3 +1,7 @@
+# 技巧
+1. 取值的時候拿單一值, 盡量不要拿object, array
+
+
 > state container 
 
 [react-redux/docs](https://github.com/reduxjs/react-redux/blob/master/docs/GettingStarted.md)
