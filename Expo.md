@@ -25,3 +25,6 @@ yarn install react-redux@6.0.1
 expo r -c // 清 cache
 
 ```
+
+> 要在 android 上跑
+用 expo tunnel 
