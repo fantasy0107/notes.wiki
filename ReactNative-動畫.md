@@ -114,4 +114,5 @@ export default class App extends Component {
 
 
 # 參考
-[範例](https://medium.com/@andy.chian.tai/react-native-animations-%E5%8B%95%E7%95%AB%E5%85%A5%E9%96%80-96a998a83ecd)
+1. [React Native Animations 動畫入門](https://medium.com/@andy.chian.tai/react-native-animations-%E5%8B%95%E7%95%AB%E5%85%A5%E9%96%80-96a998a83ecd)
+1. [官方文件](https://facebook.github.io/react-native/docs/animations)
