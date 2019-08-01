@@ -294,3 +294,45 @@ FormData.append('xxxxxfile[]', example); //自定義
 [Android Material and appcompat Manifest merger failed
 ](https://stackoverflow.com/questions/51793345/android-material-and-appcompat-manifest-merger-failed)  
 [Androidx和Android support库共存问题解决](https://www.jianshu.com/p/f7a7a8765294)
+
+# [在 parent component 呼叫 child component method](https://github.com/kriasoft/react-starter-kit/issues/909#issuecomment-252969542)
+```javascript  
+/* Child.js */
+import React from 'react'
+import withStyles from 'isomorphic-style-loader/lib/withStyles'
+import s from './Child.css'
+
+class Child extends React.Component {
+  componentDidMount() {
+    this.props.onRef(this)
+  }
+  componentWillUnmount() {
+    this.props.onRef(undefined)
+  }
+  method() {
+    window.alert('do stuff')
+  }
+  render() {
+    return <h1 className={s.root}>Hello World!</h1>
+  }
+}
+
+export default withStyles(s)(Child);
+/* Parent.js */
+import React from 'react'
+import Child from './Child'
+
+class Parent extends React.Component {
+  onClick = () => {
+    this.child.method() // do stuff
+  }
+  render() {
+    return (
+      <div>
+        <Child onRef={ref => (this.child = ref)} />
+        <button onClick={this.onClick}>Child.method()</button>
+      </div>
+    );
+  }
+}
+```
