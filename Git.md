@@ -88,3 +88,6 @@ Host github.com
 git revert -m 1 <SHA-1>
 ```
 
+# 放棄 merge
+> git merge --abort
+
