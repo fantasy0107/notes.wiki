@@ -174,6 +174,11 @@ factory()->create(); // 產生假資料而且會新增到資料庫
 
 ```
 
+# 產生假資料
+```
+use Faker\Generator as Faker;
+```
+
 # 範例 
 ## Get
 ```
