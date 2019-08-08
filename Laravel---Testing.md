@@ -24,6 +24,9 @@ phpunit.xml定義環境變數
 + Act : 呼叫目標物件的方法。
 + Assert : 驗證是否符合預期。
 
+# [安裝xdebug](https://xdebug.org/wizard.php)
+> 貼上 web  phpinfo() 的資訊
+
 # [實際測試](https://phpunit.de/manual/6.4/en/testing-practices.html#testing-practices.during-development)
 ## 開發時
 1. 所有的單元測試必須要正確
