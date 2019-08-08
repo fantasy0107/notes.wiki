@@ -240,6 +240,7 @@ defaultConfig {
 
 # android
 
+要可以跑 File ->  sync project with gradle file
 path : View -> tool windows -> profiler
 
 追蹤 leak => Android Studio Profiler
