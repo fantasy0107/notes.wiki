@@ -6,6 +6,7 @@
 
 ```php 
 //controller 
+use App\Exceptions\CardCreateException;
 try {
     //...create card sql  
 } catch(\Exception $exception) {
