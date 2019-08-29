@@ -5,14 +5,14 @@
 ## select
 > 選擇欄位
 
-```
+```sql
 SELECT column1, column2, ...
 FROM table_name;
 ```
 
 > 選擇唯一
 
-```
+```sql
 SELECT DISTINCT column1, column2, ...
 FROM table_name;
 ```
@@ -20,7 +20,7 @@ FROM table_name;
 ## where
 > 條件判斷
 
-```
+```sql
 SELECT column1, column2, ...
 FROM table_name
 WHERE condition;
@@ -32,7 +32,7 @@ WHERE condition;
 ### AND
 > 當條件都為 True 就是 true
 
-```
+```sql
 SELECT column1, column2, ...
 FROM table_name
 WHERE condition1 AND condition2 AND condition3 ...;
@@ -41,7 +41,7 @@ WHERE condition1 AND condition2 AND condition3 ...;
 ### OR
 > 當其中一個條件是 true 就是 true
 
-```
+```sql
 SELECT column1, column2, ...
 FROM table_name
 WHERE condition1 OR condition2 OR condition3 ...;
@@ -50,7 +50,7 @@ WHERE condition1 OR condition2 OR condition3 ...;
 ### NOT 
 > 原本條件相反
 
-```
+```sql
 SELECT * FROM Customers
 WHERE NOT Country='Germany';
 ```
@@ -58,7 +58,7 @@ WHERE NOT Country='Germany';
 ## ORDER BY 
 > 根據某個 column 去排序
 
-```
+```sql
 SELECT column1, column2, ...
 FROM table_name
 ORDER BY column1, column2, ... ASC|DESC;
@@ -67,13 +67,13 @@ ORDER BY column1, column2, ... ASC|DESC;
 ## INSERT INTO
 > 新增紀錄
 
-```
+```sql
 INSERT INTO table_name (column1, column2, column3, ...)
 VALUES (value1, value2, value3, ...);
 ```
 
 ## NULL 
-```
+```sql
 //是 null
 SELECT column_names
 FROM table_name
@@ -88,7 +88,7 @@ WHERE column_name IS NOT NULL;
 ## UPDATE
 > 更新紀錄
 
-```
+```sql
 UPDATE table_name
 SET column1 = value1, column2 = value2, ...
 WHERE condition;
@@ -97,7 +97,7 @@ WHERE condition;
 ## DELETE
 > 刪除紀錄
 
-```
+```sql
 DELETE FROM table_name
 WHERE condition;
 ```
@@ -105,7 +105,7 @@ WHERE condition;
 ## LIMIT
 > 選擇幾筆
 
-```
+```sql
 SELECT column_name(s)
 FROM table_name
 WHERE condition
@@ -113,7 +113,7 @@ LIMIT number;
 ```
 
 ##  aggregate functions
-```
+```sql
 // MIN() 最小
 SELECT MIN(column_name)
 FROM table_name
@@ -143,7 +143,7 @@ WHERE condition;
 ## LIKE
 > 類似
 
-```
+```sql
 SELECT column1, column2, ...
 FROM table_name
 WHERE columnN LIKE pattern;
@@ -152,7 +152,7 @@ WHERE columnN LIKE pattern;
 ## IN
 > 是否在這些值裡面
 
-```
+```sql
 SELECT column_name(s)
 FROM table_name
 WHERE column_name IN (value1, value2, ...);
@@ -165,7 +165,7 @@ WHERE column_name IN (SELECT STATEMENT);
 ## BETWEEN 
 > 在這個區間的值
 
-```
+```sql
 SELECT column_name(s)
 FROM table_name
 WHERE column_name BETWEEN value1 AND value2;
@@ -174,7 +174,7 @@ WHERE column_name BETWEEN value1 AND value2;
 ## Aliases
 > 縮寫
 
-```
+```sql
 // coulumn
 SELECT column_name AS alias_name
 FROM table_name;
@@ -186,24 +186,30 @@ FROM table_name AS alias_name;
 
 ## JOIN
 > 集合
-### INNER JOIN
-> 交集符合的會留下
 
-```
+### INNER JOIN
+> The INNER JOIN keyword selects records that have matching values in both tables.
+
+
+```sql
 SELECT column_name(s)
 FROM table1
 INNER JOIN table2 ON table1.column_name = table2.column_name;
 ```
 
 ### LEFT JOIN
-```
+> The LEFT JOIN keyword returns all records from the left table (table1), and the matched records from the right table (table2). The result is NULL from the right side, if there is no match.
+
+```sql
 SELECT column_name(s)
 FROM table1
 LEFT JOIN table2 ON table1.column_name = table2.column_name;
 ```
 
 ### RIGHT JOIN
-```
+> The RIGHT JOIN keyword returns all records from the right table (table2), and the matched records from the left table (table1). The result is NULL from the left side, when there is no match.
+
+```sql
 SELECT column_name(s)
 FROM table1
 RIGHT JOIN table2 ON table1.column_name = table2.column_name;
@@ -212,7 +218,7 @@ RIGHT JOIN table2 ON table1.column_name = table2.column_name;
 ## GROUP BY
 > 根據某個 coulmn 去分群
 
-```
+```sql
 SELECT column_name(s)
 FROM table_name
 WHERE condition
@@ -223,13 +229,26 @@ ORDER BY column_name(s);
 ## HAVING
 > 因為 where 不能使用 aggregate functions 
 
-```
+```sql
 SELECT column_name(s)
 FROM table_name
 WHERE condition
 GROUP BY column_name(s)
 HAVING condition
 ORDER BY column_name(s);
+```
+
+# UNION 
+> The UNION operator is used to combine the result-set of two or more SELECT statements.   
+> Each SELECT statement within UNION must have the same number of columns
+> The columns must also have similar data types
+> The columns in each SELECT statement must also be in the same order
+
+```sql    
+SELECT City FROM Customers
+UNION
+SELECT City FROM Suppliers
+ORDER BY City;
 ```
 
 # function 
