@@ -1,7 +1,7 @@
 [w3school](https://www.w3schools.com/sql/default.asp)       
 [SQL 樣式指南](https://www.sqlstyle.guide/zh-tw/)    
 [cheatSheet](http://www.sqltutorial.org/sql-cheat-sheet/)     
-
+[Quick SQL Cheatsheet](https://github.com/enochtangg/quick-SQL-cheatsheet)
 
 
 
