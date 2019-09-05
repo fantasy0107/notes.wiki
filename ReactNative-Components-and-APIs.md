@@ -3,14 +3,14 @@
 
 #  components
 ## react native
-1. [Text 文字](https://facebook.github.io/react-native/docs/text)  
+### [Text 文字](https://facebook.github.io/react-native/docs/text)  
 [字形](https://github.com/react-native-training/react-native-fonts)
 
 
 color - #e4e4e499 = #e4e4e4 (顏色) + 99 (透明度)  
 [透明度百分比 16進位](https://blog.csdn.net/ouyang_peng/article/details/51896521)
 
-2. [FlatList 列表](https://facebook.github.io/react-native/docs/flatlist)
+### [FlatList 列表](https://facebook.github.io/react-native/docs/flatlist)
 
 ```
 data - 要顯示的資料 (array)
@@ -52,9 +52,32 @@ onViewableItemsChanged={this.handleViewableItemsChanged}
 <FlatList data={...} extraData={this.state} .../>
 ```
 
-3. [ScrollView 可滑動 view](https://facebook.github.io/react-native/docs/using-a-scrollview)
-4. [TouchableOpacity 可以按的](https://facebook.github.io/react-native/docs/touchableopacity)
-5. style props
+### TextInput
+
+```js
+
+const _values = {
+    content: ""
+};
+
+a () {
+   this.props.b( _values.content);
+   _values.content = "";
+}
+
+<TextInput
+    onChangeText={val => (_values.content = val)}
+    onSubmitEditing={e => {
+        this.a();
+    }
+/>
+
+```
+
+
+### [ScrollView 可滑動 view](https://facebook.github.io/react-native/docs/using-a-scrollview)
+### [TouchableOpacity 可以按的](https://facebook.github.io/react-native/docs/touchableopacity)
+### style props
 ```
 zIndex : 垂直的等級
 ```
@@ -62,7 +85,7 @@ zIndex : 垂直的等級
 [react native element -  ui components](https://react-native-training.github.io/react-native-elements/docs/0.19.1/getting_started.html)  
 [React Navigation - route](https://reactnavigation.org/docs/en/getting-started.html)
 
-6. 動畫 Animated
+# 動畫 Animated
 interpolate () 插值 - 將輸入值轉成輸出值
 ```
 const rotation = this.mode.interpolate({
@@ -79,3 +102,5 @@ const rotation = this.mode.interpolate({
 
 Animated.View 相關的 style 會跟 interpolate 的值做連動
 ```
+
+
