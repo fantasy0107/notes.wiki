@@ -36,4 +36,18 @@ focus() {
 }
 ```
 
+# component 問題
+> 當一個 Flatlist 用到相同 component ex:ItemComponent 時如果已經 load 一次那麼 constructor 就會跑一次 這時如果是用相同的
+> ItemComponent 那麼 constructor 不會觸發所以假設 props 接收 id 不同想要去改 constructor 中 state 的值可以用以下
+
+```
+componentDidUpdate(oldProps) {
+    const newProps = this.props;
+    if(oldProps.value1 !== newProps.value1) {
+        this.setState({
+            ....
+        });
+    }
+}
+```
 
