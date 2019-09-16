@@ -1,12 +1,5 @@
 [參考文章](https://chris.beams.io/posts/git-commit/)
 
-# 應用在標題的字
-1. Refactor - 重構
-1. Update  - 更新
-1. Remove - 移除
-1. Fix - 修正
-1. Add - 新增
-
 
 # 範例
 ```
