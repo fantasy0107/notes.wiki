@@ -1,4 +1,4 @@
-[json api](https://jsonapi.org/format/)
+[json api](https://jsonapi.org/format/)   
 [Laravel 5.5 用 resource 表現出 json api](https://medium.com/@dinotedesco/using-laravel-5-5-resources-to-create-your-own-json-api-formatted-api-2c6af5e4d0e8)
 
 # Document Structure
@@ -6,8 +6,12 @@
 ## Top Level - 至少有下面其中一項
 
 //MUST 
-data - the document’s “primary data”  
-必須要有 
+1. data - the document’s “primary data”  
+1. errors - an array of error objects
+1. meta -  a meta object that contains non-standard meta-information
+ 
+
+
 1. a single resource object - a single resource identifier object / null
 
 
