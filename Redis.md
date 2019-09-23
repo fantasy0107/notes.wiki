@@ -1,8 +1,11 @@
-[windwows 安裝](https://marcus116.blogspot.com/2019/02/how-to-install-redis-in-windows-os.html)
+[windwows 安裝](https://marcus116.blogspot.com/2019/02/how-to-install-redis-in-windows-os.html)  
 
 
-[redis-command](https://redis.io/commands#generic)
-[redis-key-naming-conventions](https://stackoverflow.com/questions/6965451/redis-key-naming-conventions)
+[redis-command](https://redis.io/commands#generic)    
+[redis-key-naming-conventions](https://stackoverflow.com/questions/6965451/redis-key-naming-conventions)     
+[cheatSheet](https://www.cheatography.com/tasjaevan/cheat-sheets/redis/)      
+
+[資料庫的好夥伴：Redis](https://blog.techbridge.cc/2016/06/18/redis-introduction/)   
 ```
 使用 : 去區分
 
