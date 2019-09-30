@@ -10,11 +10,18 @@ class ExampleComponent extends Component {
     this._panResponder = PanResponder.create({
       // Ask to be the responder:
       onStartShouldSetPanResponder: (evt, gestureState) => true,
-      onStartShouldSetPanResponderCapture: (evt, gestureState) => true,
-      onMoveShouldSetPanResponder: (evt, gestureState) => true,
-      onMoveShouldSetPanResponderCapture: (evt, gestureState) => true,
+      // 返回 true 時觸摸判斷為手勢
 
-      onPanResponderGrant: (evt, gestureState) => {
+      onStartShouldSetPanResponderCapture: (evt, gestureState) => true,
+      // 是否為 PanResponder 當為 true 時, 再開始時不會把事件丟給子元素
+
+      onMoveShouldSetPanResponder: (evt, gestureState) => true,
+      // 返回 true 時移動判斷為手勢
+
+      onMoveShouldSetPanResponderCapture: (evt, gestureState) => true,
+      // 是否為 PanResponder 當為 true 時, 在移動時不會把事件丟給子元素     
+
+      onPanResponderGrant: (evt, gestureState) => { // 開始手勢的時候
         // The gesture has started. Show visual feedback so the user knows
         // what is happening!
         // gestureState.d{x,y} will be set to zero now
