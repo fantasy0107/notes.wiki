@@ -1,6 +1,9 @@
 [官方基本使用 PanResponder](https://facebook.github.io/react-native/docs/panresponder.html) 
 
 ```javascript     
+
+import {  PanResponder } from 'react-native';
+
 class ExampleComponent extends Component {
   constructor(props) {
     super(props);
