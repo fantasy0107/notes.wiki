@@ -1,16 +1,15 @@
 [Components and APIs](https://facebook.github.io/react-native/docs/components-and-apis)      
 [UIEXPLORER](http://www.reactnative.com/uiexplorer/)    
 
-#  components
-## react native
-### [Text 文字](https://facebook.github.io/react-native/docs/text)  
+
+# [Text 文字](https://facebook.github.io/react-native/docs/text)  
 [字形](https://github.com/react-native-training/react-native-fonts)
 
 
 color - #e4e4e499 = #e4e4e4 (顏色) + 99 (透明度)  
 [透明度百分比 16進位](https://blog.csdn.net/ouyang_peng/article/details/51896521)
 
-### [FlatList 列表](https://facebook.github.io/react-native/docs/flatlist)
+# [FlatList 列表](https://facebook.github.io/react-native/docs/flatlist)
 
 ```
 data - 要顯示的資料 (array)
@@ -52,7 +51,7 @@ onViewableItemsChanged={this.handleViewableItemsChanged}
 <FlatList data={...} extraData={this.state} .../>
 ```
 
-### TextInput
+# TextInput
 
 ```js
 
@@ -103,4 +102,15 @@ const rotation = this.mode.interpolate({
 Animated.View 相關的 style 會跟 interpolate 的值做連動
 ```
 
+# [BackHandler](https://facebook.github.io/react-native/docs/0.59/backhandler#docsNav)
+> 偵測實體返回鍵 (android)
 
+```
+The event subscriptions are called in reverse order (i.e. last registered subscription first),   
+and if one  subscription returns true then subscriptions registered earlier will not be called.  
+
+訂閱的 BackHandler 是先進後出的方式(stack), 還有就是當回傳 true 時之前訂閱的就不會觸發 反之回傳 false 時會觸發上一個訂閱的 BackHandler
+
+當沒有任何一個訂閱時會回傳 true
+```
+ 
