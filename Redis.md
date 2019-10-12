@@ -6,6 +6,11 @@
 [cheatSheet](https://www.cheatography.com/tasjaevan/cheat-sheets/redis/)      
 [資料庫的好夥伴：Redis](https://blog.techbridge.cc/2016/06/18/redis-introduction/)   
 
+# command
+```
+redis-cli info  // 顯示 redis 伺服器資訊
+```
+
 # 實際應用的場合
 
 ```
