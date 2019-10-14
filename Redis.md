@@ -13,6 +13,7 @@ redis-cli info  // 顯示 redis 伺服器資訊
 
 # 實際應用的場合
 
+> key的命名
 ```
 使用 : 去區分
 
@@ -22,27 +23,45 @@ redis-cli info  // 顯示 redis 伺服器資訊
 ```
 
 
+## Strings
+```
+
+SET key value - 新增 key / 更新
+SET key  value - 再重新 set 一次有值的 key 就會更新
+
+INCR mykey - 值 +1
+DECR mykey - 值 -1
+
+GET key - 讀取 key
 ```  
-// 新增 key / 更新
-SET key value
-SET key  value // 再重新 set 一次有值的 key 就會更新
 
-//值 +1 / 值 -1
-INCR mykey  / DECR mykey
+## Sets (S = Set 不會有重複的值)
+```
+SADD - Add item
+SCARD  - Get size
+```
 
-// HSET, HGET (H = Hashmap)
-> 定義一個值底下的 filed
-
-// SADD / SCARD (S = Set 不會有重複的值)
-
-
-// 讀取 key
-GET key
-
-// 刪除
-DEL key1 key2 key3
+## Hashes (H = Hashmap)
+```
+HSET - Set item
+HGET - Get item
+```
 
 
+
+## Database
+```
+DEL key1 key2 key3 - 刪除
+KEYS - 列出所有 key
+EXPIRE - 設定 timeout 時間, 時間一到 key 就消失(單位是秒)
+TTL - 還有多久會 timeout 
+```
+
+## Client­/Server
+```
+PING - Test connection
+QUIT - Close connection
+SELECT - 選擇資料庫 (有 16 個資料庫 ( 0-15 )，預設是第 0 個資料庫) 
 ```
 
 # 概念
