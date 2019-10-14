@@ -51,19 +51,74 @@ function printDetails($outstanding) {
 使用時機 : 當程式碼所代表的事情比 method name本身還清楚時
 
 #### 問題
+> 當 method body 比 mehtod 名稱更能表示意思的時候
+```php
+function getRating() {
+  return ($this->moreThanFiveLateDeliveries()) ? 2 : 1;
+}
+function moreThanFiveLateDeliveries() {
+  return $this->numberOfLateDeliveries > 5;
+}
+```
+
 #### 解法
+> 用 method body 的 code 去取代 method 呼叫的地方
+```php
+function getRating() {
+  return ($this->numberOfLateDeliveries > 5) ? 2 : 1;
+}
+```
+
 #### 為何重構
+> 通常 method 的 code 不會太短, 所以有太多類似的 method 會造成困惑而且很難去整理它們
+
 #### 有益的地方
+> 當減少了不需要的method, 你的 code 會更直觀
+
 #### 如何重構
+1. 確定 method 沒有重新定義在 subclass, 如果method重新定義避這種狀況
+1. 找到所有呼叫這個方法的的地方, 用 method content 去取代
+1. 刪除method
 
 ### [Extract Variable](https://sourcemaking.com/refactoring/extract-variable)
 使用時機 : 當條件式本身太難閱讀時, 可以用變數替代
 
 #### 問題
+> 你有一個 expression 很難了解
+```php
+if (($platform->toUpperCase()->indexOf("MAC") > -1) &&
+     ($browser->toUpperCase()->indexOf("IE") > -1) &&
+      $this->wasInitialized() && $this->resize > 0)
+{
+  // do something
+}
+```
+
 #### 解法
+> 將 expression 用變數的方式去表示它的意思
+```php
+$isMacOs = $platform->toUpperCase()->indexOf("MAC") > -1;
+$isIE = $browser->toUpperCase()->indexOf("IE")  > -1;
+$wasResized = $this->resize > 0;
+
+if ($isMacOs && $isIE && $this->wasInitialized() && $wasResized) {
+  // do something
+}
+```
+
 #### 為何重構
+> 讓複雜的 expression 更好理解, 藉由分解成不同片段
+1. if () / ?: 
+1. 很長的數學運算且是沒有中介部分
+1. 很長很多行
+
 #### 有益的地方
+> 增加可讀性, 嘗試讓這些變數代表要表示的意思
+
 #### 如何重構
+1. 新增新的一列去區隔相對的expression,  定義新的 variable 並且去 assign 複雜的 expression
+1. 取代部份的expression 用新的變數
+1. 重複上述步驟 
 
 ### [Inline Temp](https://sourcemaking.com/refactoring/inline-temp)
 使用時機 : 使用到暫存的變數時
