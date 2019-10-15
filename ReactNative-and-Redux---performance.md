@@ -40,3 +40,17 @@
 - [Dropping JS thread FPS because of doing a lot of work on the JavaScript thread at the same time](https://facebook.github.io/react-native/docs/0.59/performance#dropping-js-thread-fps-because-of-doing-a-lot-of-work-on-the-javascript-thread-at-the-same-time)
 
 
+# Redux
+[Redux ruins your React app performance? You are doing something wrong](https://itnext.io/redux-ruins-you-react-app-performance-you-are-doing-something-wrong-82e28ec96cf5)
+
+
+### Tips and tricks
+- Make components smaller
+> 將每個 component 變成 connected components 從 redux 讀取需要的數值 
+
+- Reduce data scope
+> 例如需要 render collection(ex:Flatlist), 不要將所有資料丟進來而是只丟 itemIds
+> 再利用 小元件 根據 id 去讀 redux 需要的資料(title, foo, bar ...)
+ 
+- Double check yourself ?
+> 確定你的 memoization works 
