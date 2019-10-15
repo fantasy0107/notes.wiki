@@ -218,3 +218,21 @@ class Parent extends React.Component {
   }
 }
 ```
+# 自己寫的 component  並且可以包覆別的 component 
+
+```javascript   
+// 自己寫的 component
+
+class selfComponent extends Component {
+   render() {
+       const {children} = this.props; // children  
+   }
+}
+
+// 在其他地方使用
+
+<selfComponent>
+ ... // 這邊的 ... 會是 selfComponent 裡的 props children
+</selfComponent>
+
+```
