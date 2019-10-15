@@ -43,6 +43,7 @@
 # Redux
 [Redux ruins your React app performance? You are doing something wrong](https://itnext.io/redux-ruins-you-react-app-performance-you-are-doing-something-wrong-82e28ec96cf5)
 
+[Redux FAQ: Performance](https://github.com/reduxjs/redux/blob/master/docs/faq/Performance.md#how-well-does-redux-scale-in-terms-of-performance-and-architecture)
 
 ### Tips and tricks
 - Make components smaller  
