@@ -450,3 +450,7 @@ sudo composer create-project laravel/laravel your-project --prefer-dist
 ```
 
 [參考](https://abel_lee.gitbooks.io/laravel-5-in-real/content/Deploy/Ubuntu.html)
+
+
+
+[php – laravel – 如何將已存在的資料表轉換為 migrate (遷移)的方法](https://jsnwork.kiiuo.com/archives/2945/php-laravel-%E5%A6%82%E4%BD%95%E5%B0%87%E5%B7%B2%E5%AD%98%E5%9C%A8%E7%9A%84%E8%B3%87%E6%96%99%E8%A1%A8%E8%BD%89%E6%8F%9B%E7%82%BA-migrate-%E9%81%B7%E7%A7%BB%E7%9A%84%E6%96%B9%E6%B3%95/?fbclid=IwAR0-KwDESWpvA0TIsvg6C0WjqgxINNToPL_Q8Fzrv1E1G3mXcgsD2GHqjhI)
