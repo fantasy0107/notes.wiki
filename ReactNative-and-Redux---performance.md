@@ -45,8 +45,8 @@
 
 
 ### Tips and tricks
-- Make components smaller
-> 將每個 component 變成 connected components 從 redux 讀取需要的數值 
+- Make components smaller  
+> 將每個 component 變成 connected components 從 redux 讀取需要的數值 
 
 - Reduce data scope
 > 例如需要 render collection(ex:Flatlist), 不要將所有資料丟進來而是只丟 itemIds
