@@ -55,3 +55,7 @@
  
 - Double check yourself ?
 > 確定你的 memoization works 
+
+### 其它
+[Do I have to deep-clone my state in a reducer? Isn't copying my state going to be slow?](https://github.com/reduxjs/redux/blob/master/docs/faq/Performance.md#do-i-have-to-deep-clone-my-state-in-a-reducer-isnt-copying-my-state-going-to-be-slow)
+> deep cloning state creates new references for every field. Since the React-Redux connect function relies on reference comparisons to determine if data has changed, this means that UI components will be forced to re-render unnecessarily even though the other data hasn't meaningfully changed.
