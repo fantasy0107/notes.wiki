@@ -123,29 +123,104 @@ if ($isMacOs && $isIE && $this->wasInitialized() && $wasResized) {
 ### [Inline Temp](https://sourcemaking.com/refactoring/inline-temp)
 使用時機 : 使用到暫存的變數時
 
-#### 問題
+#### 問題 
+> 你有一個暫時的變數是用來 assign 給 return 而且沒有其他用處
+
+```php
+$basePrice = $anOrder->basePrice();
+return $basePrice > 1000;
+```
+
 #### 解法
+> 用它原本的expression 取代變數
+```php 
+return $anOrder->basePrice() > 1000;
+``` 
+
 #### 為何重構
+> 區域變數經常是用來當作  Replace Temp with Query 的一部分 或者給 extract method
+
 #### 有益的地方
+沒有特殊的益處, 但如果是接受 method 的回傳那可以增加可讀性 
+
 #### 如何重構
+> 找出所有使用這個變數的地方. 並且用 expression 取代
 
 ### [Replace Temp with Query](https://sourcemaking.com/refactoring/replace-temp-with-query)
 使用時機 : 物件內儲存的變數需要互相做運算 
 
 #### 問題
+> 某個變數是存一個 expression 的結果
+```php
+$basePrice = $this->quantity * $this->itemPrice;
+if ($basePrice > 1000) {
+  return $basePrice * 0.95;
+} else {
+  return $basePrice * 0.98;
+}
+```
+
 #### 解法
+> 將整個 expression 寫成一個 method 並且回傳結果
+```php
+if ($this->basePrice() > 1000) {
+  return $this->basePrice() * 0.95;
+} else {
+  return $this->basePrice() * 0.98;
+}
+
+...
+
+function basePrice() {
+  return $this->quantity * $this->itemPrice;
+}
+```
+
 #### 為何重構
+> 因為這個 method 可能會在別的地方被發現. 所以寫在一個地方比較好共用
+
 #### 有益的地方
+1. 可讀性. getTax() 比 orderPrice() * 0.2 還好讀懂
+1. 同樣的 code 是不好的
+
 #### 如何重構
+1. 確定這個值是只有被assign 給變數一次, 使用  Split Temporary Variable 確定變數只有被使用來存取 expression 的結果
+1. 使用  Extract Method  去將 expression 放在一個新 method 裡. 確保這個 method 只有回傳值並且沒有改變 object 的 state
+1. 用新 method 取代變數
 
 ### [Split Temporary Variable](https://sourcemaking.com/refactoring/split-temporary-variable)
 使用時機 : 使用同一個暫存變數存取不同種類的值
 
+
 #### 問題
+> 你有一個區域變數是被用來暫時儲存值
+```php
+$temp = 2 * ($this->height + $this->width);
+echo $temp;
+$temp = $this->height * $this->width;
+echo $temp;
+```
+
 #### 解法
+> 用不同的變數儲存不同的值. 每個變數應該負責一個值
+```php
+$perimeter = 2 * ($this->height + $this->width);
+echo $perimeter;
+$area = $this->height * $this->width;
+echo $area;
+```
+
 #### 為何重構
+> 當你需要改變變數. 你會必須要重複檢查去確保正確的值是被使用的 
+
 #### 有益的地方
+1. 程式碼應該只負責一件事情而且只有一件. 這會讓 maintain 更簡單
+1. 增加可讀性
+
 #### 如何重構
+1. 找出變數名稱並且給予它正確的名稱(跟數值相關的名稱)
+1. 用新名字取代
+1. 重複上述步驟直到每個值都有它特殊的變數名
 
 ### [Remove Assignments to Parameters](https://sourcemaking.com/refactoring/remove-assignments-to-parameters)
 使用時機 : 方法輸入的變數值會發生改變時 
