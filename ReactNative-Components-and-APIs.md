@@ -114,3 +114,17 @@ and if one  subscription returns true then subscriptions registered earlier will
 當沒有任何一個訂閱時會回傳 true
 ```
  
+# 其它
+[用 view 產生各種幾何圖形](https://codedaily.io/tutorials/22/The-Shapes-of-React-Native)
+
+```
+  1
+2_|_3
+  |
+  4
+
+1. borderTopWidth
+2. borderLeftWidth
+3. borderRightWidth
+4. borderBottomWidth
+```
