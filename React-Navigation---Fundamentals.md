@@ -47,6 +47,22 @@ static navigationOptions = ({ navigation }) => {
 - didFocus - the screen focused
 - didBlur -  the screen unfocused
 
+## 用法
+- A -> B 再回到 A 時要重新採取某些措施
+```
+componentDidMount() {
+    const {navigation} = this.props;
+    this.focusListener = navigation.addListener("didFocus", () => {
+        // 做些事 ex: call api
+    });
+}
+componentWillUnmount() {
+    this.focusListener.remove();
+}
+
+```
+
+
 ```javascript 
 const didBlurSubscription = this.props.navigation.addListener(
   'didBlur',
