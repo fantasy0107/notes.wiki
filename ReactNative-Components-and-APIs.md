@@ -51,6 +51,25 @@ onViewableItemsChanged={this.handleViewableItemsChanged}
 <FlatList data={...} extraData={this.state} .../>
 ```
 
+
+> [Flatlist + TextInput 會讓 keyboard dismisses ](https://github.com/facebook/react-native/issues/13365#issuecomment-332226647)
+
+``` javascript
+<FlatList
+        ...
+        data={[...]}
+        ListHeaderComponent={
+          <TextInput
+            ...
+            onChangeText={(value: string): void => this._onChangeText(value)}
+            value={this.state.query}
+            ...
+          />
+        }
+        ...
+      />
+```
+
 # TextInput
 
 ```js
