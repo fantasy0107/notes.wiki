@@ -236,3 +236,13 @@ class selfComponent extends Component {
 </selfComponent>
 
 ```
+
+# 實機上測試
+```
+// android
+
+// ios
+xcode ->   
+Project[上方工具列] ->    
+Scheme -> Edit Scheme -> Run[左邊選項] -> Info -> Build Configuration [Debug/Release(可以拔線)]  
+ ```
