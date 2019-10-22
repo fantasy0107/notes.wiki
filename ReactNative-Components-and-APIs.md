@@ -11,7 +11,8 @@ color - #e4e4e499 = #e4e4e4 (顏色) + 99 (透明度)
 
 # [FlatList 列表](https://facebook.github.io/react-native/docs/flatlist)
 
-```
+```javascript
+ref={(ref) => this.myFlatList = ref} - 指定ref, 可以用來呼叫 method
 data - 要顯示的資料 (array)
 ListHeaderComponent - 在最前面增加 component
 ListFooterComponent - 在最尾巴增加 component
@@ -19,7 +20,15 @@ onEndReached - 當到底部會執行的動作
 onEndReachedThreshold - 多遠算到底部
 onViewableItemsChanged - 當看到的畫面產生改變 (要搭配 viewabilityConfig props)
 horizontal - 是否要用讓 item 用水平方式呈現? 
+bounces={false} - 防止彈跳造成多call onEndReached
 ```
+
+> 當滑到像第10頁如果沒有將 index 重新設定Flatlist 會一直載入到第 10頁,   
+> 用下面的辦法解決, 這樣可以將Flatlist 滑到最上面    
+
+```javascript 
+this.myFlatList.scrollToOffset({animated: true, offset:0});
+``` 
 
 > 在 flatList 外用scrollView 包會一直觸發 onEnd
 
@@ -27,7 +36,7 @@ horizontal - 是否要用讓 item 用水平方式呈現?
 [ReactNative之FlatList之onViewableItemsChanged深度挖掘与研究](https://juejin.im/entry/5b72edc16fb9a0096f29a652)
 
 [FlatList ScrollView Error on any State Change - Invariant Violation: Changing onViewableItemsChanged on the fly is not supported ](https://github.com/facebook/react-native/issues/17408)
-```
+```javascript
 constructor(props) {
     this.handleViewableItemsChanged =         this.handleViewableItemsChanged.bind(this)
         this.viewabilityConfig = {viewAreaCoveragePercentThreshold: 50}
