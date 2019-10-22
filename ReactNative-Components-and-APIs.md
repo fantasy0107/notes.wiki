@@ -20,7 +20,7 @@ onEndReached - 當到底部會執行的動作
 onEndReachedThreshold - 多遠算到底部
 onViewableItemsChanged - 當看到的畫面產生改變 (要搭配 viewabilityConfig props)
 horizontal - 是否要用讓 item 用水平方式呈現? 
-bounces={false} - 防止彈跳造成多call onEndReached
+bounces={false} - 防止彈跳造成多call onEndReached //  false = ios 會變成沒問題 但 android 會變成有問題
 ```
 
 > 當滑到像第10頁如果沒有將 index 重新設定Flatlist 會一直載入到第 10頁,   
