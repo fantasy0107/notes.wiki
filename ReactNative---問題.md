@@ -240,6 +240,9 @@ class selfComponent extends Component {
 # 實機上測試
 ```
 // android
+adb uninstall 'app.full.name';
+cd android && ./gradlew installRelease&&cd ..
+
 
 // ios
 xcode ->   
