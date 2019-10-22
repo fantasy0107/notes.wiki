@@ -238,6 +238,7 @@ class selfComponent extends Component {
 ```
 
 # 實機上測試
+[release version](https://stackoverflow.com/questions/40303229/run-a-react-native-ios-release-build-from-terminal)
 ```
 // android
 adb uninstall 'app.full.name';
