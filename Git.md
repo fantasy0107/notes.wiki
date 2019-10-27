@@ -42,12 +42,7 @@
 1. git status - 狀態
 1. git commit -m "FirstCommit" - 送出訊息
 1. git log - 歷史訊息
-1. git branch branch_name - 開分支
-1. git  checkout branch_name - 切換分支
-1. git branch - 顯示分支
 1. git add file.extension - 追蹤檔案(unstaged -> staged file)
-1. git branch <branchname> - 建立分支
-1. git branch -d <branchname> - 刪除分支
 1. git merge - 合併分支到當前分支 
 1. git merge  --no-f  <branch> - [合併分支](https://medium.com/@fcamel/%E4%BD%95%E6%99%82%E8%A9%B2%E7%94%A8-git-merge-no-ff-d765c3a6bef5)
 1. git tag - 列出標籤
@@ -57,6 +52,36 @@
 1. git discard - 取消修改內容
 1. git tag -a v1.4 -m 'my version 1.4' - 新增標籤和附加訊息
 1. git fetch - 抓取遠端但沒有合併
+
+```git
+// 分支相關指令
+git branch - 顯示分支
+git branch branch_name  - 建立分支
+git checkout branch_name - 切換分支
+git branch -m old_branch new_branch - 修改分支名
+git branch -d branch_name  - 刪除分支
+git checkout -b branch_name -會切換分之如果沒有會建立後切換過去
+
+// 切換到 master 並且合併cat分支
+git checkout master 
+git merge cat
+```
+
+
+
+## 分支相關
+- 分支只是一個指向某個 Commit 的指標。
+- [刪錯分支想救回](https://gitbook.tw/chapters/branch/restore-deleted-but-unmerged-branch.html)
+
+使用 rebase 合併  
+時機: 通常在還沒有推（Push）出去但感覺得有點亂（或太瑣碎）的 Commit，我會先使用 Rebase 分支來整理完再推出去
+> 從字面上來看，「rebase」是「re」加上「base」，翻成中文大概是「重新定義分支的參考基準」的意思。  
+> ex: 在　cat 分支上     
+> git rebase dog     
+> 我，就是 cat 分支，我現在要重新定義我的參考基準，並且將使用 dog 分支當做我新的參考基準
+
+合併衝突
+
 
 ## Feature 
 1. 開發新功能
