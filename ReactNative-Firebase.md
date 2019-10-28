@@ -5,6 +5,8 @@
 [firebase analytic](https://invertase.io/oss/react-native-firebase/v6/analytics/quick-start)    
 [firebase analytics android](https://invertase.io/oss/react-native-firebase/v6/analytics/android)    
 
+> 照著步驟安裝完後不用設定什麼 firebase.initializeApp 等等的就可以使用
+
 # 問題
 > A problem occurred evaluating project ':@react-native-firebase_analytics'.
 > Could not find method platform() for arguments [com.google.firebase:firebase-bom:21.1.0] on object of type org.gradle.api.internal.artifacts.dsl.dependencies.DefaultDependencyHandler.
@@ -26,3 +28,7 @@ adb shell setprop debug.firebase.analytics.app .none.
 [文件](https://firebase.google.com/docs/analytics/events?platform=android)
 >  If your app needs to collect additional data, you can log up to 500 different Analytics Event types in your app.    
 > event names are case-sensitive 
+
+[查詢事件特定 event](https://stackoverflow.com/questions/40482478/how-to-add-firebase-custom-events-for-analytics)
+> Firebase Analytics -> Stream View -> Select Events -> Top events -> select_content
+
