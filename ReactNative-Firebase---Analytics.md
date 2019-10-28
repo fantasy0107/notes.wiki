@@ -1,1 +1,0 @@
-[官方文件](https://github.com/invertase/react-native-firebase/tree/master/packages/analytics)
