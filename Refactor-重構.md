@@ -368,77 +368,301 @@ function foundPerson(array $people){
 使用時機 :  條件描述的太複雜時, 用 method 包裝
 
 #### 問題
+複雜的條件
+```php
+if ($date->before(SUMMER_START) || $date->after(SUMMER_END)) {
+  $charge = $quantity * $winterRate + $winterServiceCharge;
+} else {
+  $charge = $quantity * $summerRate;
+}
+```
 #### 解法
+用 method 的方式去計算條件
+```php
+if (isSummer($date)) {
+  $charge = summerCharge($quantity);
+} else {
+  $charge = winterCharge($quantity);
+}
+```
+ 
 #### 為何重構
+1. 過長的程式碼片段很難理解
 #### 有益的地方
+1. 很好容易了解這個條件在做啥
+
 #### 如何重構
+1. 將條件變成一個 method 回傳
 
 ### [Consolidate Conditional Expression](https://sourcemaking.com/refactoring/consolidate-conditional-expression)
 使用時機 : method 結果相同時, 將各個條件包裝成一個 method
 
 #### 問題
+有太多的條件是回傳同一個結果
+```php
+function disabilityAmount() {
+  if ($this->seniority < 2) {
+    return 0;
+  }
+  if ($this->monthsDisabled > 12) {
+    return 0;
+  }
+  if ($this->isPartTime) {
+    return 0;
+  }
+  // compute the disability amount
+  ...
+```
+
 #### 解法
+將所有的condition 變成一個 expression
+```php
+function disabilityAmount() {
+  if ($this->isNotEligableForDisability()) {
+    return 0;
+  }
+  // compute the disability amount
+  ...
+```
+
 #### 為何重構
+1. 不夠簡潔
+
 #### 有益的地方
+1. 刪除重複的流程控制
+1.分離複雜的expression在新的方法可以用名字表現出他的意思
 #### 如何重構
+1. 先確定這樣做不會有任何的副作用
+1. 用 and 和 or 去表示
+1. 用  Extract Method 去重構
 
 ### [Consolidate Duplicate Conditional Fragments](https://sourcemaking.com/refactoring/consolidate-duplicate-conditional-fragments)
 使用時機 : 在多個條件判斷式中有呼叫相同的 method時
 
 #### 問題
+有同樣的 code 出現在相關的 condition 底下
+```php
+if (isSpecialDeal()) {
+  $total = $price * 0.95;
+  send();
+} else {
+  $total = $price * 0.98;
+  send();
+}
+``` 
 #### 解法
+將code 移動到 condition 外面
+```php
+if (isSpecialDeal()) {
+  $total = $price * 0.95;
+} else {
+  $total = $price * 0.98;
+}
+send();
+```
 #### 為何重構
+1. 重複的 code 是邪惡的
 #### 有益的地方
+1. 簡化code
+
 #### 如何重構
+1. 假設重複的 code 是在 condition  的開頭將code 移動的 condition 之前
+1. 在結果, 就放在 condition 之後
+1. 假設是隨機的地方先嘗試將code 移動到開頭或結尾, 根據code
+1. 假設超過一行就用 extract method 去重構
 
 ### [Remove Control Flag](https://sourcemaking.com/refactoring/remove-control-flag)
 使用時機 : 當有一個 control flag 對很多 boolean 表示式時
 
 #### 問題
+有一個變數用來當作 control flag
+
 #### 解法
+用 break, contine, return 去取代變數
+
 #### 為何重構
+1. 現在有特殊的operator 可以修正這樣的結果
 #### 有益的地方
+1. 不合時宜
+
 #### 如何重構
+1. 移除 control flag 相關的 code
+1. 用 break, continue, return 去取代
 
 ### [Replace Nested Conditional with Guard Clauses](https://sourcemaking.com/refactoring/replace-nested-conditional-with-guard-clauses)
 使用時機 : 巢狀迴圈太過多層且必須要回傳數值時
 
+
 #### 問題
+有一堆巢狀的條件
+```php
+function getPayAmount() {
+  if ($this->isDead) {
+    $result = $this->deadAmount();
+  } else {
+    if ($this->isSeparated) {
+      $result = $this->separatedAmount();
+    } else {
+      if ($this->isRetired) {
+        $result = $this->retiredAmount();
+      } else {
+        $result = $this->normalPayAmount();
+      }
+    }
+  }
+  return $result;
+}
+```
+
 #### 解法
+1. 區隔所有的 condition 並且將複雜的 condition 扁平化
+```php
+function getPayAmount() {
+  if ($this->isDead) {
+    return $this->deadAmount();
+  }
+  if ($this->isSeparated) {
+    return $this->separatedAmount();
+  }
+  if ($this->isRetired) {
+    return $this->retiredAmount();
+  }
+  return $this->normalPayAmount();
+}
+```
+
 #### 為何重構
+太過巢狀的 if, else 實在是很難閱讀和知道它要做什麼
+
 #### 有益的地方
 #### 如何重構
+1. 嘗試丟棄code 副作用
+1. 分離所有的 condition 之後呼叫 exception 或直接回傳值
+1. 確定修改後所有的測試都有通過 
 
 ### [Replace Conditional with Polymorphism](https://sourcemaking.com/refactoring/replace-conditional-with-polymorphism)
 使用時機 : 當有條件式必須要根據物件型態時
 
+
 #### 問題
+1. 你有一個條件的表現方式是根據物件類型或 properties
+```php
+class Bird {
+  // ...
+  public function getSpeed() {
+    switch ($this->type) {
+      case EUROPEAN:
+        return $this->getBaseSpeed();
+      case AFRICAN:
+        return $this->getBaseSpeed() - $this->getLoadFactor() * $this->numberOfCoconuts;
+      case NORWEGIAN_BLUE:
+        return ($this->isNailed) ? 0 : $this->getBaseSpeed($this->voltage);
+    }
+    throw new Exception("Should be unreachable");
+  }
+  // ...
+}
+
+```
+
 #### 解法
+建立子class 去符合所有條件, 建立個 shared的 method 將code移動到適合的 branch
+
+```
+abstract class Bird {
+  // ...
+  abstract function getSpeed();
+  // ...
+}
+
+class European extends Bird {
+  public function getSpeed() {
+    return $this->getBaseSpeed();
+  }
+}
+class African extends Bird {
+  public function getSpeed() {
+    return $this->getBaseSpeed() - $this->getLoadFactor() * $this->numberOfCoconuts;
+  }
+}
+class NorwegianBlue extends Bird {
+  public function getSpeed() {
+    return ($this->isNailed) ? 0 : $this->getBaseSpeed($this->voltage);
+  }
+}
+
+// Somewhere in Client code.
+$speed = $bird->getSpeed();
+```
+
 #### 為何重構
+1. 幫助你的code 包含 operators 去表現不同的任務
+
 #### 有益的地方
+1. 移除所有的重複code
+
 #### 如何重構
+1. Extract Method
+1. hierarchy subclass, 重新定義方法且是包含conditional和複製code根據相對應的branch
+1. 刪除 branch
+1. 重複直到conditional is empty.
 
 ### [Introduce Null Object](https://sourcemaking.com/refactoring/introduce-null-object)
 使用時機 : 當method 回傳 null 而非 real object
 
 #### 問題
+某些方法回傳null 而不是物件, 你必須要check null時
+```php
+if ($customer === null) {
+  $plan = BillingPlan::basic();
+} else {
+  $plan = $customer->getPlan();
+}
+```
+
 #### 解法
+回傳  null object 且是表現預設的動作
+```
+class NullCustomer extends Customer {
+  public function isNull() {
+    return true;
+  }
+  public function getPlan() {
+    return new NullPlan();
+  }
+  // Some other NULL functionality.
+}
+
+// Replace null values with Null-object.
+$customer = ($order->customer !== null) ?
+  $order->customer :
+  new NullCustomer;
+
+// Use Null-object as if it's normal subclass.
+$plan = $customer->getPlan();
+```
+
 #### 為何重構
-#### 有益的地方
+1.　太多的 null check 會讓code 太長
+
 #### 如何重構
+1. 建立預設動作的 null object
+1. 在 both class 建立 isNull() 回傳true for null object , real class 回傳false
+1. 找到所有回傳 null 的將他們用null object 回傳
+1. 找到所有和null 比的  real class, 用 isNull取代
+
 
 # 簡化函式呼叫 - Simplifying Method Calls
 ### [Rename Method](https://sourcemaking.com/refactoring/rename-method)
 使用時機 : 當 method name 沒有表示出它要做的事情時
 
-#### 問題
-#### 解法
 #### 為何重構
 #### 有益的地方
 #### 如何重構
 
 ### [Add Parameter](https://sourcemaking.com/refactoring/add-parameter)
-使用時機 : 當 method 沒有足夠的資料去表現出它要做的事情時
+使用時機 : 當 method 沒有足夠的資料去表現出它要做的事情時且移動code 從符合的分支到它
+然後取代 conditional 用相對應的  method call
 
 #### 問題
 #### 解法
