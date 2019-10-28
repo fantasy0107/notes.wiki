@@ -9,3 +9,5 @@
 
 > A problem occurred evaluating project ':@react-native-firebase_analytics'.
 > Could not find method platform() for arguments [com.google.firebase:firebase-bom:21.1.0] on object of type org.gradle.api.internal.artifacts.dsl.dependencies.DefaultDependencyHandler.
+
+[解法](https://isprometheo.github.io/2019/08/22/React-Native-%EB%B9%8C%EB%93%9C-%EC%8B%A4%ED%8C%A8-%ED%95%B4%EA%B2%B0(Firebase-Analytics).html)
