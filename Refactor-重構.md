@@ -42,10 +42,10 @@ function printDetails($outstanding) {
 1. 區隔開來的code錯誤也會比較少 
 
 #### 如何重構
-1. 建立新method
+1. 建立新method, 且確定method 名稱是有意義的
 1. 將舊的code複製到新method, 刪除舊有的code並且用新的呼叫方式, 找出所有variable的宣告並且將這些變數變成local variable
-1. 將需要的parameter 從外部傳進來
-1. 如果傳進來的 method 有改變要確定, 這表示可能需要將值回傳要確定用method 的方式呼叫和回傳
+1. 將需要的parameter從外部傳進來
+1. 如果看到區域變數有改變在舊的code 裡, 這表示可能需要將值回傳給main method 
 
 ### [Inline Method](https://sourcemaking.com/refactoring/inline-method)
 使用時機 : 當程式碼所代表的事情比 method name本身還清楚時
