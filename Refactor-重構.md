@@ -226,28 +226,142 @@ echo $area;
 使用時機 : 方法輸入的變數值會發生改變時 
 
 #### 問題
+直接用傳進來的參數
+```php
+function discount($inputVal, $quantity) {
+  if ($inputVal > 50) {
+    $inputVal -= 2;
+  }
+...
+}
+```
+
 #### 解法
+給傳進來的參數一個變數
+```php
+function discount($inputVal, $quantity) {
+  $result = $inputVal;
+  if ($inputVal > 50) {
+    $result -= 2;
+  }
+  ...
+```
+
+
 #### 為何重構
+1. 假設傳進來的是 reference, 那麼當參數值一改變在外面的也會變
+2. 當一個變數被很多次的 assign 那麼繼很難知道這個變數是在儲存甚麼值
+
 #### 有益的地方
+1. 程式中的每個 element 應該就只負責一件事情
+
 #### 如何重構
+1. 建立一個 local variable, 然後 assign 你的parameter 變數值給區域變數
+1. 所有的方法都用這種方式, 去改變 
 
 ### [Replace Method with Method Object](https://sourcemaking.com/refactoring/replace-method-with-method-object)
 使用時機 : 一個物件裡面有太多區域變數
 
+
 #### 問題
+你有一個很長的 method 裡面包含了很多變數
+
+```php
+class Order {
+  // ...
+  public function price() {
+    $primaryBasePrice = 10;
+    $secondaryBasePrice = 20;
+    $tertiaryBasePrice = 30;
+    // Perform long computation.
+  }
+}
+```
+
 #### 解法
+將這個方法裡的變數, 變成一個 class 的 property, 竟且將相關的方法包進這個 class 裡
+```php
+class Order {
+  // ...
+  public function price() {
+    return (new PriceCalculator($this))->compute();
+  }
+}
+
+class PriceCalculator {
+  private $primaryBasePrice;
+  private $secondaryBasePrice;
+  private $tertiaryBasePrice;
+  
+  public function __construct(Order $order) {
+      // Copy relevant information from the
+      // order object.
+  }
+  
+  public function compute() {
+    // Perform long computation.
+  }
+}
+```
+
+
 #### 為何重構
+一個過長的 method 且你無法分割因為眾多的區域變數
+
 #### 有益的地方
+分離一個過長的方法是避免方法過大的手段
+
 #### 如何重構
+1. 建立新的 class, 根據那些變數去命名 class
+1. 在新的 class 建立 private field, 給每個 local variable
+1. 建立 constructor, 去初始化 private field 值
+1.  宣告主要的方法且複製原始的方法 code 且用 private filed 去替換
+1. 將原本 class 中的方法用已建立新物件去拿值
 
 ### [Substitute Algorithm](https://sourcemaking.com/refactoring/substitute-algorithm)
 使用時機 : 當 method 可以用比較少行程式碼寫成同樣效果時
 
 #### 問題
+想要用新的演算法
+```php
+function foundPerson(array $people){
+  for ($i = 0; $i < count($people); $i++) {
+    if ($people[$i] === "Don") {
+      return "Don";
+    }
+    if ($people[$i] === "John") {
+      return "John";
+    }
+    if ($people[$i] === "Kent") {
+      return "Kent";
+    }
+  }
+  return "";
+}
+```
 #### 解法
+修改 method 的 body 且結果是和之前的寫的方法一樣
+```php
+function foundPerson(array $people){
+  foreach (["Don", "John", "Kent"] as $needle) {
+    $id = array_search($needle, $people, true);
+    if ($id !== false) {
+      return $people[$id];
+    }
+  }
+  return "";
+}
+```
+
 #### 為何重構
-#### 有益的地方
+1. 隨著時間的演進, method 可能變成不適合的
+1. 需求可能改變
+
 #### 如何重構
+1. 確定你有簡化方法
+1. 將舊的寫法改寫並且測試
+1. 假設結果不符合舊的寫法, 那就先復原看看差距在哪
+1. 假設所有的測試都通過那就刪除舊的換新的
 
 # 簡化條件描述式 - Simplifying Conditional Expressions
 ### [Decompose Conditional](https://sourcemaking.com/refactoring/decompose-conditional)
