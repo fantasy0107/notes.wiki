@@ -81,5 +81,5 @@ adb shell setprop debug.firebase.analytics.app .none.
 # 參考資料
 [官方文件](https://firebase.google.com/docs/analytics)    
 [Firebase 是什麼 ? 集 APP 後端開發與分析於一身的強大工具！](https://blog.gcp.expert/firebase-gcp/?gclid=CjwKCAjwo9rtBRAdEiwA_WXcFqd9yg1T1vZIV9GxYoRnVQqR8Af-4eitWang4L_OArxp8cRRVbrecRoCeKEQAvD_BwE)     
-[google firebase analytics 說明 ](https://support.google.com/firebase/answer/7663853?hl=zh-Hant&ref_topic=6317489)
-[Firebase Analytics行動App分析工具介紹1— Event事件](https://medium.com/@amygm307/firebase-analytics%E8%A1%8C%E5%8B%95app%E5%88%86%E6%9E%90%E5%B7%A5%E5%85%B7%E4%BB%8B%E7%B4%B9-%E4%B8%8A-audience-user-properties-66cf512d044c)
+[google firebase analytics 說明 ](https://support.google.com/firebase/answer/7663853?hl=zh-Hant&ref_topic=6317489)   
+[Firebase Analytics行動App分析工具介紹1— Event事件](https://medium.com/@amygm307/firebase-analytics%E8%A1%8C%E5%8B%95app%E5%88%86%E6%9E%90%E5%B7%A5%E5%85%B7%E4%BB%8B%E7%B4%B9-%E4%B8%8A-audience-user-properties-66cf512d044c)   
