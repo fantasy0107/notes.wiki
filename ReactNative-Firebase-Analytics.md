@@ -34,3 +34,8 @@ adb shell setprop debug.firebase.analytics.app .none.
 
 # 其它
 1. 當天的紀錄明天才會有
+
+# 定價 
+> 目前是免費
+[官方](https://firebase.google.com/pricing/?hl=zh-en)
+
