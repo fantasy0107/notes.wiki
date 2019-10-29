@@ -39,3 +39,7 @@ adb shell setprop debug.firebase.analytics.app .none.
 > 目前是免費
 [官方](https://firebase.google.com/pricing/?hl=zh-en)
 
+
+
+# 參考資料
+[官方文件](https://firebase.google.com/docs/analytics)
