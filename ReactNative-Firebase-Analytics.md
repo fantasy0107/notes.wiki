@@ -49,13 +49,17 @@ adb shell setprop debug.firebase.analytics.app .none.
 > 目標對象（Audiences）/使用者資源（User properties）
 
 ## Dashboard
+
 ## Events
-> 使用者採取的動作, 工程師和PM要規劃在哪些地方埋事件
+> 使用者採取的動作是我們想記錄的, 工程師和PM要規劃在哪些地方埋事件的地方
+
+[Firebase 預設會自收集的事件](https://support.google.com/firebase/answer/6317485?hl=zh-Hant&ref_topic=6317484)
+[收集和設定限制](https://support.google.com/firebase/answer/9237506?hl=zh-Hant&ref_topic=6317484)
 
 #### 例如 
 1. 使用哪些測驗模式
 1. 到主畫面後會會想去哪個畫面
-1. 
+1. 新功能推出使用者的使用情況
 
 預設
 1. First_open ：使用者初次開啟應用程式時
@@ -75,6 +79,6 @@ adb shell setprop debug.firebase.analytics.app .none.
 
 
 # 參考資料
-[官方文件](https://firebase.google.com/docs/analytics)
-[Firebase 是什麼 ? 集 APP 後端開發與分析於一身的強大工具！](https://blog.gcp.expert/firebase-gcp/?gclid=CjwKCAjwo9rtBRAdEiwA_WXcFqd9yg1T1vZIV9GxYoRnVQqR8Af-4eitWang4L_OArxp8cRRVbrecRoCeKEQAvD_BwE)
+[官方文件](https://firebase.google.com/docs/analytics)    
+[Firebase 是什麼 ? 集 APP 後端開發與分析於一身的強大工具！](https://blog.gcp.expert/firebase-gcp/?gclid=CjwKCAjwo9rtBRAdEiwA_WXcFqd9yg1T1vZIV9GxYoRnVQqR8Af-4eitWang4L_OArxp8cRRVbrecRoCeKEQAvD_BwE)     
 [google firebase analytics 說明 ](https://support.google.com/firebase/answer/7663853?hl=zh-Hant&ref_topic=6317489)
