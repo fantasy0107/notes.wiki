@@ -32,3 +32,5 @@ adb shell setprop debug.firebase.analytics.app .none.
 [查詢事件特定 event](https://stackoverflow.com/questions/40482478/how-to-add-firebase-custom-events-for-analytics)
 > Firebase Analytics -> Stream View -> Select Events -> Top events -> select_content
 
+# 其它
+1. 當天的紀錄明天才會有
