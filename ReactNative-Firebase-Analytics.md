@@ -5,6 +5,7 @@
 [firebase analytic](https://invertase.io/oss/react-native-firebase/v6/analytics/quick-start)    
 [firebase analytics android](https://invertase.io/oss/react-native-firebase/v6/analytics/android)    
 
+
 > 照著步驟安裝完後不用設定什麼 firebase.initializeApp 等等的就可以使用
 
 # 問題
@@ -16,14 +17,15 @@
 [解法](https://isprometheo.github.io/2019/08/22/React-Native-%EB%B9%8C%EB%93%9C-%EC%8B%A4%ED%8C%A8-%ED%95%B4%EA%B2%B0(Firebase-Analytics).html)
 
 [Debug View](https://support.google.com/firebase/answer/7201382?hl=zh-Hans&utm_id=ad)
-開啟 debug view
+
 ```
+// 開啟 debug view
 adb shell setprop debug.firebase.analytics.app <package_name>
-```
-關閉 debug view 
-```
+
+//關閉 debug view
 adb shell setprop debug.firebase.analytics.app .none.
 ```
+ 
 
 [文件](https://firebase.google.com/docs/analytics/events?platform=android)
 >  If your app needs to collect additional data, you can log up to 500 different Analytics Event types in your app.    
@@ -34,12 +36,45 @@ adb shell setprop debug.firebase.analytics.app .none.
 
 # 其它
 1. 當天的紀錄明天才會有
+1. Firebase 有 500 種預設的事件類型，而且記錄總量無上限
 
 # 定價 
 > 目前是免費
 [官方](https://firebase.google.com/pricing/?hl=zh-en)
 
 
+# 項目
+> 資料維度:   
+> 事件（Event）   
+> 目標對象（Audiences）/使用者資源（User properties）
+
+## Dashboard
+## Events
+> 使用者採取的動作, 工程師和PM要規劃在哪些地方埋事件
+
+#### 例如 
+1. 使用哪些測驗模式
+1. 到主畫面後會會想去哪個畫面
+1. 
+
+預設
+1. First_open ：使用者初次開啟應用程式時
+
+
+## Conversions
+## Audiences
+## Funnels
+## User Properties
+## Latest Release
+## New User Retention
+## StreamView
+> 過去30分鐘用戶和事件的圖像化顯示, 趨勢和時間軸
+
+## DebugView
+
+
 
 # 參考資料
 [官方文件](https://firebase.google.com/docs/analytics)
+[Firebase 是什麼 ? 集 APP 後端開發與分析於一身的強大工具！](https://blog.gcp.expert/firebase-gcp/?gclid=CjwKCAjwo9rtBRAdEiwA_WXcFqd9yg1T1vZIV9GxYoRnVQqR8Af-4eitWang4L_OArxp8cRRVbrecRoCeKEQAvD_BwE)
+[google firebase analytics 說明 ](https://support.google.com/firebase/answer/7663853?hl=zh-Hant&ref_topic=6317489)
