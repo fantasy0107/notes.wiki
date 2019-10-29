@@ -43,7 +43,7 @@ adb shell setprop debug.firebase.analytics.app .none.
 [官方](https://firebase.google.com/pricing/?hl=zh-en)
 
 
-# 項目
+# [項目](https://support.google.com/firebase/answer/6317518?hl=zh-Hant&ref_topic=6317489) 
 > 資料維度:   
 > 事件（Event）   
 > 目標對象（Audiences）/使用者資源（User properties）
@@ -52,6 +52,7 @@ adb shell setprop debug.firebase.analytics.app .none.
 
 ## Events
 > 使用者採取的動作是我們想記錄的, 工程師和PM要規劃在哪些地方埋事件的地方
+> 對您來說最重要的事件稱為「轉換, 最多 30 個事件做為轉換事件, 
 
 [Firebase 預設會自收集的事件](https://support.google.com/firebase/answer/6317485?hl=zh-Hant&ref_topic=6317484)
 [收集和設定限制](https://support.google.com/firebase/answer/9237506?hl=zh-Hant&ref_topic=6317484)
