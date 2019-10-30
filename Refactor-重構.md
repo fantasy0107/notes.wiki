@@ -656,73 +656,192 @@ $plan = $customer->getPlan();
 ### [Rename Method](https://sourcemaking.com/refactoring/rename-method)
 使用時機 : 當 method name 沒有表示出它要做的事情時
 
+#### 問題
+> 方法名稱無法解釋要做什麼
+
+#### 解法
+1. 重新定義名稱
+
 #### 為何重構
+1. 可能剛開始命名的時候沒有命名好, 也有可能是隨著功能的增加需要一個更好的名字
+
 #### 有益的地方
+1. 程式碼可讀性
+
 #### 如何重構
+1. 確定 method 定義的地方
+1. 建立新的 method 用新的名稱, 將複製所有舊方的 code, 刪除所有舊方法的 code 且 插入所有新的呼叫方法給新方法
+1. 找出所有呼叫舊方法的 reference 用新的取代
+1. 刪除舊方法 
 
 ### [Add Parameter](https://sourcemaking.com/refactoring/add-parameter)
 使用時機 : 當 method 沒有足夠的資料去表現出它要做的事情時且移動code 從符合的分支到它
 然後取代 conditional 用相對應的  method call
 
 #### 問題
+1. 沒有足夠的資料去表現特定行為
+
 #### 解法
+1. 新增參數
+
 #### 為何重構
+1. 當 method 有改變且需要新的參數傳進來判斷
+
 #### 有益的地方
+1. 加新參數 或 新的 property 差別在 property 比較適合在這個class 中很常使用它時再新增, 
+
 #### 如何重構
+1. 找出所有用到 method 的地方
+1. 拷貝舊方法, 用新的方法取代舊方法, 新參數可以設定預設值給它
+1. 找出所有 reference, 用新的 reference 取代
+1. 刪除舊方法
 
 ### [Remove Parameter](https://sourcemaking.com/refactoring/remove-parameter)
 使用時機 :當 method 沒有用到這個變數時
 
 #### 問題
+1. 參數沒有要用
+
 #### 解法
+1. 移除沒有要用的參數
+
 #### 為何重構
+1. 參數會影響我們對於方法的認知
+
 #### 有益的地方
+1. 方法只需要有使用到的參數再傳進來
+
 #### 如何重構
+1. 建立新方法藉由複製舊方法, 和刪除相關的參數, 用新的方法取代舊的
+1. 找出所有呼叫方法的地方
+1. 刪除舊方法
 
 ### [Separate Query from Modifier](https://sourcemaking.com/refactoring/separate-query-from-modifier)
 使用時機 : 當 method 做兩件事情以上時
 
 #### 問題
+1. 會回傳值且改變物件中的東西
+
 #### 解法
+1. 分成兩個 method
+
 #### 為何重構
+1. 只做一件事
+
 #### 有益的地方
+1. 可以一直呼叫不用怕說呼叫就會改變什麼
+
 #### 如何重構
+1. 建立新的方法給舊的方法用, 且是將舊方法的邏輯放進去(不同種類)
+1. 改變原本的方法讓它只能回傳值, 之後再用舊方法做其他事情
+1. 取代所有 references 用新方法 且將舊方法要做的值傳入
+1. 丟棄原本的 code, 讓方法只做一件事情 
 
 ### [Parameterize Method](https://sourcemaking.com/refactoring/parameterize-method)
 使用時機 : 多個 method 做類似的事情 
 
 #### 問題
+1. 多個方法表現類似的事情只因為值不同
+
 #### 解法
+1. 結合方法, 傳入特別的參數值進去
+
 #### 為何重構
-#### 有益的地方
+1. 重複程式碼
+
 #### 如何重構
+1. 建立新的方法且傳入 parameter 且將類似的方法放入新方法中
+1. 找到所有類似方法, 用新方法取代並且傳入特別的值
 
 ### [Replace Parameter with Explicit Methods](https://sourcemaking.com/refactoring/replace-parameter-with-explicit-methods)
 使用時機 : 根據特定變數做不同的事情
 
 #### 問題
+1. 根據值的不同儲存不同值
+
 #### 解法
+1. 將每個儲存值得部分寫成單一 method
+
+```php
+//before
+function setValue($name, $value) {
+  if ($name === "height") {
+    $this->height = $value;
+    return;
+  }
+  if ($name === "width") {
+    $this->width = $value;
+    return;
+  }
+  assert("Should never reach here");
+}
+
+// after
+function setHeight($arg) {
+  $this->height = $arg;
+}
+function setWidth($arg) {
+  $this->width = $arg;
+}
+```
 #### 為何重構
+1. 不修改日後可能會變成肥大的 method
+
 #### 有益的地方
+1. 增進可讀性
+
 #### 如何重構
+1. 根據部分程式碼建立不同的 method
+1. 找到所有原本呼叫的這個方法的地方並且用新方法取代
+1. 當所有地方都沒有呼叫舊方法時, 刪除它
 
 ### [Preserve Whole Object](https://sourcemaking.com/refactoring/preserve-whole-object)
 使用時機 : 將多個object 的 property 傳入method
 
 #### 問題
+1. 從物件拿值丟進方法
+
 #### 解法
+1. 直接傳入整個物件
+
+```php
+//before
+$low = $daysTempRange->getLow();
+$high = $daysTempRange->getHigh();
+$withinPlan = $plan->withinRange($low, $high);
+// after
+$withinPlan = $plan->withinRange($daysTempRange);
+```
+
 #### 為何重構
+1. 當物件的參數值改變時, 你要找非常多地方去修改
+
 #### 有益的地方
+1. 只傳物件
+1. 當方法需要更多物件的值時, 你不需要再傳入
 #### 如何重構
+1. 建立新參數給方法且是用物件的方式
+1. 接著一個一個移除舊參數, 測試程式
 
 ### [Replace Parameter with Method Call](https://sourcemaking.com/refactoring/replace-parameter-with-method-call)
 使用時機 : 太多變數要傳入一個 method 中時
 
 #### 問題
+1. 呼叫 query 方法且將結果傳進 method
+
 #### 解法
+1. 將  query 方法 直接放入 method 中
 #### 為何重構
+1. 越長的參數越難了解
+
 #### 有益的地方
+1. 刪除不需要的參數, 簡化呼叫方法
+
 #### 如何重構
+1. 確定取值的方法沒有用到現在的參數
+1. 盡量讓方法呼叫變得簡單
+1. 用移除所有相關參數並且用方法呼叫的方式取值
+1. 使用  Remove Parameter 移除不要的參數
 
 ### [Introduce Parameter Object](https://sourcemaking.com/refactoring/introduce-parameter-object)
 使用時機 : 很多 method 會用到同一組參數
@@ -737,34 +856,121 @@ $plan = $customer->getPlan();
 使用時機 : 當有 setMethod 時
 
 #### 問題
+1. method 包含有重複的 parameters 群體
+
 #### 解法
+1. 用物件取代
+
 #### 為何重構
+1. code duplication  
+1. 當需要更多物件上的property時會需要修改很多地方
+
 #### 有益的地方
+1. 可讀性
+
 #### 如何重構
+1. 建立新的 class 來儲存 parameter 群體
+1. 在想要修改的method 用  Add Parameter
+1. 刪除舊參數
+1. 測試程式碼
 
 ### [Hide Method](https://sourcemaking.com/refactoring/hide-method)
 使用時機 : 沒有被其它 class 用到時
 
 #### 問題
+1. 沒有被其他class 的 method
+
 #### 解法
+1. 將 method 改成 private 或 public
 #### 為何重構
+1. 當有 public get 或 set method 很常沒有被用到時就可以修正
+
 #### 有益的地方
+1. 讓 code 隨著時間推移
+
 #### 如何重構
+1. 找出所有可以變成 private 的方法並修正
+
 
 ### [Replace Constructor with Factory Method](https://sourcemaking.com/refactoring/replace-constructor-with-factory-method)
 使用時機: 複雜的 constructor 
 
 #### 問題
+1. 當 constructor 不只是儲存值的時候
+
 #### 解法
+用 factory method 且用它取代 constructor calls.
+```php
+// before
+class Employee {
+  // ...
+  public function __construct($type) {
+   $this->type = $type;
+  }
+  // ...
+}
+
+// after
+class Employee {
+  // ...
+  static public function create($type) {
+    $employee = new Employee($type);
+    // do some heavy lifting.
+    return $employee;
+  }
+  // ...
+}
+```
+
 #### 為何重構
+
 #### 有益的地方
+1. 不依定要回傳 class 物件
+1. 可以有比較好的命名去代表要回傳什麼
+1. 可以回傳建立的物件
+
 #### 如何重構
+1. 建立  factory method. 在 constructor 呼叫它
+1. 取代所有 constructor call 用  factory method
+1. 宣告 constructor private
+1. 調查 constructor 且嘗試去分離 code 並且是沒有直接用在 constructing 物件的
 
 ### [Replace Error Code with Exception](https://sourcemaking.com/refactoring/replace-error-code-with-exception)
 使用時機: 當有錯誤發生時, 不要 return 而是丟出錯誤
 
 #### 問題
+1. 回傳特別的值代表錯誤
+
 #### 解法
+1. 丟出錯誤
+
+```php
+//before
+function withdraw($amount) {
+  if ($amount > $this->balance) {
+    return -1;
+  } else {
+    $this->balance -= $amount;
+    return 0;
+  }
+}
+
+//after
+function withdraw($amount) {
+  if ($amount > $this->balance) {
+    throw new BalanceException;
+  }
+  $this->balance -= $amount;
+}
+```
 #### 為何重構
+1. 過時的寫法
+
 #### 有益的地方
+1. 將不需要有大量的 condition 去判斷錯誤
+
 #### 如何重構
+1. 找出所有回傳 error code 的方法且用 try catch 取代
+1. 在方法裡丟出錯誤
+1. 改變 signature  讓它包含要被丟出的錯誤
+
