@@ -36,7 +36,6 @@ adb shell setprop debug.firebase.analytics.app .none.
 
 # 其它
 1. 當天的紀錄明天才會有
-1. Firebase 有 500 種預設的事件類型，而且記錄總量無上限
 
 # 定價 
 > 目前是免費
