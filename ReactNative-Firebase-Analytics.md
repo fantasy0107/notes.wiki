@@ -51,8 +51,8 @@ adb shell setprop debug.firebase.analytics.app .none.
 ## Dashboard
 
 ## Events
-> 使用者採取的動作是我們想記錄的, 工程師和PM要規劃在哪些地方埋事件的地方
-> 對您來說最重要的事件稱為「轉換, 最多 30 個事件做為轉換事件, 
+> 使用者採取的動作是我們想記錄的, 工程師和PM要規劃在哪些地方埋事件的地方     
+> 最重要的事件稱為「轉換, 最多 30 個事件做為轉換事件, 
 
 [Firebase 預設會自收集的事件](https://support.google.com/firebase/answer/6317485?hl=zh-Hant&ref_topic=6317484) .  
 [收集和設定限制](https://support.google.com/firebase/answer/9237506?hl=zh-Hant&ref_topic=6317484) .  
@@ -70,6 +70,8 @@ adb shell setprop debug.firebase.analytics.app .none.
 ## Audiences
 ## Funnels
 ## User Properties
+> 使用者屬性是有效的固定式事件參數，系統會在您呼叫 logEvent 時自動記錄這類參數。
+
 ## Latest Release
 ## New User Retention
 ## StreamView
