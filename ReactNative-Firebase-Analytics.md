@@ -74,7 +74,11 @@ adb shell setprop debug.firebase.analytics.app .none.
 > 使用者屬性是有效的固定式事件參數，系統會在您呼叫 logEvent 時自動記錄這類參數。
 
 ## Latest Release
+> 替應用程式部署新版本時，您可以追蹤有多少使用者正在升級、瞭解他們的參與度，並確認最新版本在不同使用者之間的運作穩定度
+
 ## New User Retention
+> 是同一時間 (例如同一天或同一週) 開始使用您應用程式的一組使用者
+
 ## StreamView
 > 過去30分鐘用戶和事件的圖像化顯示, 趨勢和時間軸
 
