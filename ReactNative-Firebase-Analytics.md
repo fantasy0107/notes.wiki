@@ -68,7 +68,11 @@ adb shell setprop debug.firebase.analytics.app .none.
 >  最重要的事件稱為「轉換, 最多 30 個事件做為轉換事件, 可以刪除
 
 ## Audiences
+
+
 ## Funnels
+
+
 ## User Properties
 > 使用者屬性是有效的固定式事件參數，系統會在您呼叫 logEvent 時自動記錄這類參數。
 
@@ -82,7 +86,7 @@ adb shell setprop debug.firebase.analytics.app .none.
 > 過去30分鐘用戶和事件的圖像化顯示, 趨勢和時間軸
 
 ## DebugView
-
+> 除錯用
 
 
 # 參考資料
