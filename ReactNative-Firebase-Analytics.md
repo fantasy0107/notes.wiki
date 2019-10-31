@@ -50,7 +50,8 @@ adb shell setprop debug.firebase.analytics.app .none.
 ## Dashboard
 
 ## Events
-> 使用者採取的動作是我們想記錄的, 工程師和PM要規劃在哪些地方埋事件的地方      
+> 使用者採取的動作是我們想記錄的, 工程師和PM要規劃在哪些地方埋事件的地方       
+> 有新增 event 要等 24 小時候才能看到
 
 [Firebase 預設會自收集的事件](https://support.google.com/firebase/answer/6317485?hl=zh-Hant&ref_topic=6317484) .  
 [收集和設定限制](https://support.google.com/firebase/answer/9237506?hl=zh-Hant&ref_topic=6317484) .  
@@ -93,4 +94,5 @@ adb shell setprop debug.firebase.analytics.app .none.
 [官方文件](https://firebase.google.com/docs/analytics)    
 [Firebase 是什麼 ? 集 APP 後端開發與分析於一身的強大工具！](https://blog.gcp.expert/firebase-gcp/?gclid=CjwKCAjwo9rtBRAdEiwA_WXcFqd9yg1T1vZIV9GxYoRnVQqR8Af-4eitWang4L_OArxp8cRRVbrecRoCeKEQAvD_BwE)     
 [google firebase analytics 說明 ](https://support.google.com/firebase/answer/7663853?hl=zh-Hant&ref_topic=6317489)   
-[Firebase Analytics行動App分析工具介紹1— Event事件](https://medium.com/@amygm307/firebase-analytics%E8%A1%8C%E5%8B%95app%E5%88%86%E6%9E%90%E5%B7%A5%E5%85%B7%E4%BB%8B%E7%B4%B9-%E4%B8%8A-audience-user-properties-66cf512d044c)   
+[Firebase Analytics行動App分析工具介紹1— Event事件](https://medium.com/@amygm307/firebase-analytics%E8%A1%8C%E5%8B%95app%E5%88%86%E6%9E%90%E5%B7%A5%E5%85%B7%E4%BB%8B%E7%B4%B9-%E4%B8%8A-audience-user-properties-66cf512d044c)     
+[Firebase Analytics 簡易說明](https://medium.com/@ji3g4kami/ios-firebase-analytics-%E7%B0%A1%E6%98%93%E8%AA%AA%E6%98%8E-c6cfd894c381)    
