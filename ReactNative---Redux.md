@@ -257,3 +257,6 @@ export default combineReducers({
 
 # redux 用 array 會有問題 
 redux 不知道在 array 裡面的值是否有改過 所以會一直render 重跑
+
+# [mapStateToProps 用  shallow comparisons 的方式來比較](https://stackoverflow.com/a/53169249/1969253)
+> Shallow compare works by checking if two values are equal in case of primitive types like string, numbers and in case of object it just checks the reference. So if you shallow compare a deep nested object it will just check the reference not the values inside that object.
