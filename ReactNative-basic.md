@@ -51,3 +51,4 @@ componentDidUpdate(oldProps) {
 }
 ```
 
+## [setState is asynchronous](https://reactjs.org/docs/react-component.html#other-apis-1)
