@@ -3,6 +3,8 @@
 
 [Redux FAQ: Performance](https://github.com/reduxjs/redux/blob/master/docs/faq/Performance.md#how-well-does-redux-scale-in-terms-of-performance-and-architecture)
 
+[Immutable Update Patterns](https://redux.js.org/recipes/structuring-reducers/immutable-update-patterns)
+
 ### Tips and tricks
 - Make components smaller  
 > 將每個 component 變成 connected components 從 redux 讀取需要的數值 
