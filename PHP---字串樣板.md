@@ -1,3 +1,9 @@
+# 相關 php method
+1. preg_match - Perform a regular expression match
+1. preg_match_all -  Perform a global regular expression match 
+1. preg_replace - Perform a regular expression search and replace
+
+ 
 # 作用
 1. 比對(也可用於從字串抽出資訊)
 1. 把比對出來的文字替換為新文字
@@ -40,9 +46,11 @@ preg_match('/c.t/', 'cat'); // 回傳true
 ## \ - 回歸字面意義 ex \$ \^  \. 
 
 ## [] -  字元分類
+> 是不是括號內其中一個字
+
 ```php
-preg_match('/c[aeiou]t/', 'cat'); // 回傳true
-```
+preg_match('/c[aeiou]t/', 'cat'); // 回傳true => c 後面是否接 a,e,i,o,u 其中一個字元  在接 t
+``` 
 
 ## | - 選擇
 ```php
