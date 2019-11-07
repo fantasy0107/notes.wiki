@@ -89,6 +89,10 @@ adb shell setprop debug.firebase.analytics.app .none.
 ## DebugView
 > 除錯用
 
+# 問題
+## android 裝的起來和 ios裝不起來 
+> 用檔名 xxx.android.js 和 xxx.ios.js 來區分,    
+> 並且只寫 code 在 android 版 但 ios 的部分先暫時 空著只寫入相關的 method 名    
 
 # 參考資料
 [官方文件](https://firebase.google.com/docs/analytics)    
