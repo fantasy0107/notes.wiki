@@ -277,8 +277,14 @@ DB::table('users')->insert(
 ```
 DB::table('users')
     ->where('id', 1)
-    ->update(['options->enabled' => true]);
+    ->update(['enabled' => true]);
+
+// 根據欄位值更新
+
+Model::where('id', $id)->update([ 'nums' => DB::raw('nums+1')]);
 ```
+
+
 
 # Delete
 
