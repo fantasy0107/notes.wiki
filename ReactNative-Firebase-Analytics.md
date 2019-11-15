@@ -6,6 +6,30 @@
 [firebase analytics android](https://invertase.io/oss/react-native-firebase/v6/analytics/android)    
 
 
+```
+// android/app/build.gradle
+apply plugin: "com.google.firebase.firebase-perf"
+
+... dependencies
+implementation project(path: ":@react-native-firebase_analytics")
+implementation project(path: ":@react-native-firebase_app")
+implementation project(path: ":@react-native-firebase_perf")
+...
+
+// android/app/src/main/java/.../..../.../MainApplication.java
+import io.invertase.firebase.analytics.ReactNativeFirebaseAnalyticsPackage;
+import io.invertase.firebase.app.ReactNativeFirebaseAppPackage;
+import io.invertase.firebase.perf.ReactNativeFirebasePerfPackage;
+
+... return Arrays.<ReactPackage>asList(
+new ReactNativeFirebaseAppPackage(),
+new ReactNativeFirebasePerfPackage(),
+new ReactNativeFirebaseAnalyticsPackage(),
+...
+
+```
+
+
 > 照著步驟安裝完後不用設定什麼 firebase.initializeApp 等等的就可以使用
 
 # 問題
@@ -102,3 +126,5 @@ adb shell setprop debug.firebase.analytics.app .none.
 [Firebase Analytics 簡易說明](https://medium.com/@ji3g4kami/ios-firebase-analytics-%E7%B0%A1%E6%98%93%E8%AA%AA%E6%98%8E-c6cfd894c381)   
 
 [使用 Firebase 數據分析提高轉換率](https://developer.android.com/distribute/best-practices/earn/improve-conversions?hl=zh-TW) 
+
+
