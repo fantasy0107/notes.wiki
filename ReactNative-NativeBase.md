@@ -8,6 +8,6 @@ aaa //  就是這個 component 基本的樣子
 
 import {Button} from 'native-base';
 <Button xxx />
-<Button aaa bbb/> // 會套用 aaa bbb 如果 bbb 是在 aaa 底下
+<Button aaa bbb/> // 會套用 aaa 底下的 bbb 如果 bbb 是在 aaa 底下
 
 ```
