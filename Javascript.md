@@ -191,8 +191,6 @@ const Info = ({ name, location }) => (
 ```
 
 ## Spread
-> copy information from one object to another  
-> It’s a practice you’ll often see when using Redux because of the need for pure functions.
 
 ```javascript
 // spread conditional
