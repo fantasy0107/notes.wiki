@@ -260,3 +260,15 @@ redux 不知道在 array 裡面的值是否有改過 所以會一直render 重�
 
 # [mapStateToProps 用  shallow comparisons 的方式來比較](https://stackoverflow.com/a/53169249/1969253)
 > Shallow compare works by checking if two values are equal in case of primitive types like string, numbers and in case of object it just checks the reference. So if you shallow compare a deep nested object it will just check the reference not the values inside that object.
+
+# 因為 object 和 array 在 mapStateToProps 會一直觸發渲染
+[react redux](https://react-redux.js.org/api/connect#options-object)
+
+```
+// 去比較 mapStateToProps 是否一樣
+areStatePropsEqual: (next: Object, prev: Object) => {
+    return JSON.stringify(next) === JSON.stringify(prev);
+}
+
+
+```
