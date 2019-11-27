@@ -9,6 +9,13 @@ acceptPan={true} // 可不可以拖拉
 panThreshold={0.2} // 拖拉的螢幕比例去開或關
 captureGestures={true} // 辨識在pan mask 裡面
 closedDrawerOffset={50} // 定義 drawer 關閉的時候
+
+styles = {{
+  drawer,
+  main, // 被 drawer 包住的
+  drawerOverlay,
+  mainOverlay
+}}
 ```
 
 # react-native-render-html 
