@@ -8,14 +8,16 @@ type='static' //固定在上面
 acceptPan={true} // 可不可以拖拉
 panThreshold={0.2} // 拖拉的螢幕比例去開或關
 captureGestures={true} // 辨識在pan mask 裡面
-closedDrawerOffset={50} // 定義 drawer 關閉的時候
-
+closedDrawerOffset={-3} // 定義 drawer 關閉的時候 drawer 會出現多少
+openDrawerOffset={0.2} // 打開 drawer 後 main 剩下的比率
 styles = {{
   drawer,
-  main, // 被 drawer 包住的
-  drawerOverlay,
-  mainOverlay
+  main, // 被 drawer 包住的 style
+  drawerOverlay, // drawer 打開時的 style
+  mainOverlay // 覆蓋在 main 上的 style
 }}
+
+side = 'left' // 方向預設是 left
 ```
 
 # react-native-render-html 
