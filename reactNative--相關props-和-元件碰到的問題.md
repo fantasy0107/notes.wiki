@@ -18,6 +18,8 @@ styles = {{
 }}
 
 side = 'left' // 方向預設是 left
+panCloseMask = {0.2} // 開始關閉動畫根據螢幕比率
+panOpenMask  = {0.2} // 開始開啟動畫根據螢幕比率
 ```
 
 # react-native-render-html 
