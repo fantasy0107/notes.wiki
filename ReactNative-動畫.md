@@ -5,8 +5,11 @@
 1. ScrollView
 
 
-```javascript
+```jsx
 import { Animated, Text, View } from 'react-native';
+
+<Animated.View>                 
+</Animated.View>
 ```
 
 # 配置動畫
