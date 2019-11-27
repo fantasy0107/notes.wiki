@@ -11,6 +11,8 @@ color - #e4e4e499 = #e4e4e4 (顏色) + 99 (透明度)
 
 # [FlatList 列表](https://facebook.github.io/react-native/docs/flatlist)
 
+繼承 : [scrollview](https://facebook.github.io/react-native/docs/0.59/scrollview)
+
 ```javascript
 ref={(ref) => this.myFlatList = ref} - 指定ref, 可以用來呼叫 method
 data - 要顯示的資料 (array)
@@ -51,6 +53,16 @@ onViewableItemsChanged={this.handleViewableItemsChanged}
                     viewabilityConfig={this.viewabilityConfig}
 />
 ```
+
+#### 可以用來判斷滑動
+```
+<FlatList
+    onScroll={event => {
+     
+    }}
+/>
+```
+
 
 [要讓 Flatlist 知道除了 data props 有資料改變的props 是用 extradata](https://github.com/facebook/react-native/issues/14125  )
   
