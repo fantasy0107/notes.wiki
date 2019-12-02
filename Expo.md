@@ -28,3 +28,7 @@ expo r -c // 清 cache
 
 > 要在 android 上跑
 用 expo tunnel 
+
+```
+expo p  // push 到 expo 上
+```
