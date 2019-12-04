@@ -168,3 +168,6 @@ and if one  subscription returns true then subscriptions registered earlier will
 3. borderRightWidth
 4. borderBottomWidth
 ```
+
+# Image
+> 當 image 太大張時會導致一直掉格
