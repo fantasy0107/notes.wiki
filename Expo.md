@@ -15,6 +15,7 @@ expo start
 ```
 expo start
 expo start --lan
+expo start -c // 清除 cache
 ```
 
 > _react["default"].memo is not a function. (In '_react["defaults"].memo(connectFunction)', '_react["defaults"].memo' is undefined.
