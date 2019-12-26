@@ -9,6 +9,8 @@
 
 [解法](https://stackoverflow.com/questions/39683170/how-to-setup-in-app-purchase-metadata-missing)    
 [mac 中調整圖片大小](https://www.wikihow.com/Resize-Pictures-(for-Macs))  
+[影像不得含有 Alpha 色頻或透明度](https://www.jianshu.com/p/cf2354a41922)
+
 在審查資料中上傳圖片(有寬高限制) 
 
 1. iOS requires at least 640 x 920 pixels.
