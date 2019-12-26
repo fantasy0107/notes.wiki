@@ -7,8 +7,8 @@
 # 問題
 ## 遺失元資料(miss meta data)
 
-[解法](https://stackoverflow.com/questions/39683170/how-to-setup-in-app-purchase-metadata-missing)
-  
+[解法](https://stackoverflow.com/questions/39683170/how-to-setup-in-app-purchase-metadata-missing)    
+[mac 中調整圖片大小](https://www.wikihow.com/Resize-Pictures-(for-Macs))  
 在審查資料中上傳圖片(有寬高限制) 
 
 1. iOS requires at least 640 x 920 pixels.
@@ -16,6 +16,7 @@
 3. macOS requires 1280 x 800 pixels.
 
 更改完成後產品從 `遺失元資料` 變成 `準備提交`
+
 
 ## 無法取得商品
 
