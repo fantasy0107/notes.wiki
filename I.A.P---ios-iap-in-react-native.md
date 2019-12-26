@@ -1,3 +1,4 @@
+[react-native-iap](https://github.com/dooboolab/react-native-iap)    
 [react-native-in-app-utils 套件](https://github.com/chirag04/react-native-in-app-utils)  
 [流程文章](https://stackoverflow.com/questions/19556336/how-do-you-add-an-in-app-purchase-to-an-ios-application)
 
