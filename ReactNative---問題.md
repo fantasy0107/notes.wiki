@@ -1,3 +1,5 @@
+adb shell input keyevent 82 - 在實機上開啟開發者列表
+
 # 專案架構目錄
 1. android - android 原生專案程式碼 
 1. ios - ios 原生專案程式碼
@@ -250,3 +252,4 @@ xcode ->
 Project[上方工具列] ->    
 Scheme -> Edit Scheme -> Run[左邊選項] -> Info -> Build Configuration [Debug/Release(可以拔線)]  
  ```
+
