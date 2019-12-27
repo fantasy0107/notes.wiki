@@ -1,4 +1,7 @@
-adb shell input keyevent 82 - 在實機上開啟開發者列表
+```
+// 在實機上開啟開發者列表
+adb shell input keyevent 82 
+```
 
 # 專案架構目錄
 1. android - android 原生專案程式碼 
