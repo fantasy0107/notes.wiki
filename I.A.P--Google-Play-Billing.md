@@ -167,3 +167,7 @@ Google Play Developer API 去處理商業邏輯
     "subscription":"projects\/api-project-\/subscriptions\/aaaaaaa"
 }
 ```
+
+# 其它
+## 測試用信用卡
+google play console => 左邊項目列 => 設定 => 測試用 Gmail 帳戶填email
