@@ -1,6 +1,7 @@
 # 相關 php method
-1. preg_match - Perform a regular expression match - 比對
+1. preg_match - Perform a regular expression match - 取出符合樣式的子字串 - 比對 
 1. preg_match_all -  Perform a global regular expression match - 分割
+1. preg_split - 用符合樣式的子字串分割原字串
 1. preg_replace - Perform a regular expression search and replace - 取代
 1. preg_grep - 回傳符合樣式的字串陣列 - 過濾    
 1. preg_quote - 會建立對應到特定字串的樣板 - 轉譯     
