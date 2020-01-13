@@ -1,5 +1,6 @@
 # 參考資料
 [Hooks API 參考](https://zh-hant.reactjs.org/docs/hooks-reference.html#useeffect)
+[從 Hooks 開始，讓你的網頁 React 起來](https://ithelp.ithome.com.tw/users/20103315/ironman/2668?page=1)
 
 > Hook 是 React 16.8 中增加的新功能。它讓你不必寫 class 就能使用 state 以及其他 React 的功能。
 
