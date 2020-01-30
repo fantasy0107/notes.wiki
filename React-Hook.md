@@ -18,7 +18,7 @@ const [state, setState] = useState(() => {
 
 
 
-# useEffect 
+# useEffect / Effect Hook
 > 接受一個包含指令式，且可能有副作用程式碼的 function。
 > 第一個參數 - function
 > 第二個參數 - 用來辨識函式執不執行
