@@ -47,6 +47,7 @@ index TableName
 
 ### 寫相關程式邏輯
 
+
 # 撈回來的資料格式
 ```
  0 => "Query '中等' retrieved 4 of 4 matches in 0.002 sec."
