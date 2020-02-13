@@ -77,3 +77,6 @@ scp 從這裡 複製到這裡
 
 scp root@127.0.0.1:/etc/s.conf  . (將s.conf 複製到當前的路徑)
 ```
+
+# 參考
+[从0到1,Sphinx Windows本地安装及PHP使用Sphinxapi示例](https://www.jianshu.com/p/1be12635ccbb)
