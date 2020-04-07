@@ -3,7 +3,7 @@
 - [PHPCS有example-settings](https://github.com/benmatselby/sublime-phpcs) - PHP的PSR2 
 - jsFormat - 排 js code
 - sftp - 上傳到遠端主機
-- phpmd - [檢查沒有用到的變數等等 有整合到 phpcs 裝到 dev]() 
+- phpmd - 檢查沒有用到的變數等等 有整合到 phpcs 裝到 dev
 > composer require --dev phpmd/phpmd
 - [sublime text 3 中註解 jsx ](https://programmingliftoff.com/enable-jsx-commenting-sublime-text-3/)
 - sftp - 上傳檔案
