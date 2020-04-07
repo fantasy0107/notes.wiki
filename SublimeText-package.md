@@ -1,6 +1,6 @@
 
 - DocBlockr - PHP註解
-- [PHPCS有example-settings](https://github.com/benmatselby/sublime-phpcs) - PHP的PSR2 
+- [PHPCS有example-settings/key binding](https://github.com/benmatselby/sublime-phpcs) - PHP的PSR2 
 - jsFormat - 排 js code
 - sftp - 上傳到遠端主機
 - [phpmd](https://packagist.org/packages/phpmd/phpmd) - 檢查沒有用到的變數等等 有整合到 phpcs 裝到 dev
