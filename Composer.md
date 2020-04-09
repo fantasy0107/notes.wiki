@@ -14,6 +14,7 @@ composer require --dev vendor/pacakge:version - 安裝套件(在開發環境時)
 composer clearcache - 清 cache
 composer remove vendor/package - 移除套件
 composer global show -i - 顯示所有 global 安裝的package
+composer config --list --global | grep -w home - 顯示 global composer path
 ```
 
 # 問題
