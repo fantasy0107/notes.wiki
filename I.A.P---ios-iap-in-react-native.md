@@ -88,3 +88,19 @@ Production: https://buy.itunes.apple.com/verifyReceipt
     "status": 0
 }
 ```
+
+## 問題
+https://github.com/dooboolab/react-native-iap/issues/124#issuecomment-386593185
+```
+         Do's
+1)Create sign apk for your application.
+2)Upload your apk on Google play store.
+3)Create product for your application.
+4)wait for 6-12 hour for update item's on store.
+5)Give Billing permissions in Manifest.xml
+
+           Don't
+1)Don't use emulator for testing its does not support Billing Services.
+2)Don't use unsigned apk for Billing services.
+
+```
