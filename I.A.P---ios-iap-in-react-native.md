@@ -104,3 +104,6 @@ https://github.com/dooboolab/react-native-iap/issues/124#issuecomment-386593185
 2)Don't use unsigned apk for Billing services.
 
 ```
+
+## The sku was not found. Please fetch products first by calling getItems
+> 商品ID錯誤可能多了空格之類的
