@@ -115,7 +115,7 @@ feat  (feature)	| 新增
 fix  (bug fix)	| 修正
 docs  (documentation) |	增加文件
 style (formatting, missing semi colons, …) |	改變程式碼的排版
-refactor|	重構
+refactor|	重構 (remove code,  fixes a bug nor adds a feature)
 test (when adding missing tests)  | 增加測試(回報狀況)
 chore (maintain) | 苦功 (含蓋上面全部？ 其它)
 
